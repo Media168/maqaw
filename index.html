@@ -1,821 +1,547 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>小椒主 MAQAW｜台灣原生山胡椒生活品牌官方網站</title>
-    <meta name="description" content="會旅行的種子・原鄉風土盛宴。小椒主 MAQAW 官方網站，探索台灣互動風味地圖、全球線上直營、私房食譜指南、永續溯源履歷與會員點數商城。">
-
-    <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        forest: {
-                            DEFAULT: '#1E352F',
-                            dark: '#142420',
-                            light: '#2A4840',
-                        },
-                        gold: {
-                            DEFAULT: '#C9A24D',
-                            bright: '#D4AF37',
-                            soft: '#E5CFA0',
-                        },
-                        sage: {
-                            DEFAULT: '#C9DDD3',
-                            light: '#D6E4DC',
-                            dark: '#9AB8A9',
-                        },
-                        cream: {
-                            DEFAULT: '#F8F6F0',
-                            warm: '#F1EDE2',
-                        },
-                        charcoal: '#1A1D1B',
-                    },
-                    fontFamily: {
-                        serif: ['"Noto Serif TC"', 'serif'],
-                        sans: ['"Noto Sans TC"', 'sans-serif'],
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小椒主 MAQAW｜台灣原生山胡椒生活品牌官方網站</title>
+  <meta name="description" content="會旅行的種子・原鄉風土盛宴。小椒主 MAQAW 官方網站，探索台灣互動風味地圖、全球線上直營、私房食譜指南、永續溯源履歷與會員點數商城。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#1E352F',
+              dark: '#142420',
+              light: '#2A4A42'
+            },
+            gold: {
+              DEFAULT: '#C9A24D',
+              light: '#DFC178',
+              dark: '#A38035'
+            },
+            cream: {
+              DEFAULT: '#F8F6F0',
+              dark: '#EFECE3'
+            },
+            sage: '#C9DDD3'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          }
         }
-    </script>
-
-    <style>
-        body {
-            font-family: 'Noto Sans TC', sans-serif;
-            background-color: #F8F6F0;
-            color: #1A1D1B;
-            overflow-x: hidden;
-        }
-        h1, h2, h3, h4, .font-serif {
-            font-family: 'Noto Serif TC', serif;
-        }
-
-        /* 左側 Hero 台灣雲霧山林背景 */
-        .hero-mist-bg {
-            background: linear-gradient(160deg, #1E352F 0%, #26423A 42%, #192D28 100%);
-        }
-
-        /* 右側地圖區等高線底紋 */
-        .map-panel-bg {
-            background: radial-gradient(circle at 65% 40%, #D9E7E0 0%, #C9DDD3 60%, #BDD3C8 100%);
-        }
-
-        /* 地圖縮放過渡 */
-        #taiwan-map-stage {
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            transform-origin: center center;
-        }
-
-        /* 浮動資訊卡高亮 */
-        .map-info-card {
-            transition: all 0.25s ease;
-        }
-        .map-info-card.active {
-            border-color: #C9A24D;
-            box-shadow: 0 12px 28px -6px rgba(20, 36, 32, 0.45);
-            transform: translateY(-2px);
-        }
-
-        /* 防複製保護樣式 */
-        .no-select {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-
-        /* 抽屜側邊欄 */
-        #cart-drawer {
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F6F0;
+      color: #1E352F;
+      font-family: "Noto Sans TC", sans-serif;
+    }
+    .font-serif-tc { font-family: "Noto Serif TC", serif; }
+    .pin-pulse {
+      animation: pinPulse 2.2s infinite;
+    }
+    @keyframes pinPulse {
+      0% { box-shadow: 0 0 0 0 rgba(201, 162, 77, 0.75); }
+      70% { box-shadow: 0 0 0 14px rgba(201, 162, 77, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(201, 162, 77, 0); }
+    }
+    .hero-bg {
+      background-image:
+        linear-gradient(125deg, rgba(20, 36, 32, 0.88) 0%, rgba(30, 53, 47, 0.68) 55%, rgba(20, 36, 32, 0.78) 100%),
+        url('./hero-forest.jpeg');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
 </head>
 <body class="antialiased selection:bg-gold/30 selection:text-forest-dark">
 
-    <!-- ==================== 1. 頂部導覽列 (深森林綠 + 金色細底線) ==================== -->
-    <header class="sticky top-0 z-40 w-full bg-forest text-cream border-b-2 border-gold shadow-md">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-[72px]">
-                <!-- 左側：圓形 Logo 徽章 -->
-                <a href="#brand-home" class="flex items-center gap-3 group no-select shrink-0">
-                    <div class="w-10 h-10 rounded-full border-2 border-gold bg-forest-dark flex items-center justify-center shadow-sm overflow-hidden group-hover:scale-105 transition-transform">
-                        <img
-                            src="./Logo_去背_2.png"
-                            alt="小椒主 MAQAW Logo"
-                            class="w-full h-full object-cover"
-                            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-                        >
-                        <svg viewBox="0 0 64 64" class="hidden w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M32 14 C32 8, 39 5, 43 8 C40 12, 36 14, 32 14Z" fill="#C9A24D"/>
-                            <path d="M32 15 L32 22" stroke="#C9A24D" stroke-width="2" stroke-linecap="round"/>
-                            <circle cx="32" cy="36" r="18" stroke="#D4AF37" stroke-width="2"/>
-                            <path d="M23 36 C23 29, 29 24, 37 27 C42 29, 43 38, 37 43 C31 48, 23 44, 23 36Z" fill="#C9A24D" fill-opacity="0.25" stroke="#E5CFA0" stroke-width="1.5"/>
-                            <circle cx="32" cy="35" r="3.5" fill="#D4AF37"/>
-                        </svg>
-                    </div>
-                    <div class="flex flex-col leading-none">
-                        <span class="font-serif text-lg sm:text-xl font-bold tracking-wider text-cream">小椒主</span>
-                        <span class="text-[10px] tracking-[0.22em] text-gold font-medium mt-0.5">MAQAW</span>
-                    </div>
-                </a>
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-50 bg-forest/95 backdrop-blur-md border-b-2 border-gold shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- 放大版 Logo -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <img
+            src="./Logo_去背_2.png"
+            alt="小椒主 MAQAW Logo"
+            class="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-105"
+            onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+          />
+          <div id="logo-fallback" class="hidden w-14 h-14 rounded-full bg-forest-dark border-2 border-gold flex items-center justify-center text-gold font-serif-tc font-bold text-lg">
+            椒
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif-tc text-xl sm:text-2xl font-bold text-cream tracking-widest">小椒主</span>
+            <span class="block text-[11px] sm:text-xs text-gold tracking-[0.25em] font-medium">MAQAW</span>
+          </div>
+        </a>
 
-                <!-- 中間：桌機版 7 大導覽連結 -->
-                <nav class="hidden xl:flex items-center gap-6 text-[14px] text-cream/90 font-medium">
-                    <a href="#brand-home" class="hover:text-gold transition-colors">品牌故事</a>
-                    <a href="#shop" class="hover:text-gold transition-colors">商品系列</a>
-                    <a href="#flavor-map" class="hover:text-gold transition-colors">互動風味地圖</a>
-                    <a href="#sustainability" class="hover:text-gold transition-colors">山林永續</a>
-                    <a href="#recipes" class="hover:text-gold transition-colors">食譜指南</a>
-                    <a href="#shop" class="hover:text-gold transition-colors">線上購物</a>
-                    <a href="#member-mall" class="hover:text-gold transition-colors">LINE 點數商城</a>
-                </nav>
+        <!-- 桌面版導覽 -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm text-cream/90 font-medium">
+          <a href="#story" class="hover:text-gold transition">品牌故事</a>
+          <a href="#lifestyle" class="hover:text-gold transition">商品系列</a>
+          <a href="#map" class="hover:text-gold transition">互動風味地圖</a>
+          <a href="#sustainability" class="hover:text-gold transition">山林永續</a>
+          <a href="#recipes" class="hover:text-gold transition">食譜指南</a>
+          <a href="#shop" class="hover:text-gold transition">線上購物</a>
+          <a href="#line-points" class="hover:text-gold transition">LINE 點數商城</a>
+        </nav>
 
-                <!-- 右側：會員登入 & 購物車 -->
-                <div class="flex items-center gap-3 sm:gap-4">
-                    <div class="hidden sm:block h-5 w-px bg-cream/20"></div>
-                    <button id="open-login-btn" class="hidden sm:inline-flex items-center gap-1.5 text-sm text-cream/90 hover:text-gold transition-colors font-medium">
-                        <svg class="w-4 h-4 text-gold-soft" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
-                        </svg>
-                        會員登入
-                    </button>
-
-                    <!-- 購物車按鈕 -->
-                    <button id="open-cart-btn" class="relative p-2 rounded-full text-cream hover:bg-forest-light transition-colors" aria-label="開啟購物車">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-                        </svg>
-                        <span id="cart-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] rounded-full bg-gold text-forest-dark text-[10px] font-bold flex items-center justify-center px-1">0</span>
-                    </button>
-
-                    <!-- 手機版選單按鈕 -->
-                    <button id="mobile-menu-btn" class="xl:hidden p-2 rounded-lg text-cream hover:bg-forest-light transition-colors" aria-label="開啟選單">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 手機版下拉選單 -->
-        <div id="mobile-menu" class="hidden xl:hidden bg-forest-dark border-t border-gold/30 px-6 py-4 space-y-2 text-sm text-cream/90">
-            <a href="#brand-home" class="block py-2 hover:text-gold mobile-link">品牌故事</a>
-            <a href="#shop" class="block py-2 hover:text-gold mobile-link">商品系列</a>
-            <a href="#flavor-map" class="block py-2 hover:text-gold mobile-link">互動風味地圖</a>
-            <a href="#sustainability" class="block py-2 hover:text-gold mobile-link">山林永續</a>
-            <a href="#recipes" class="block py-2 hover:text-gold mobile-link">食譜指南</a>
-            <a href="#shop" class="block py-2 hover:text-gold mobile-link">線上購物</a>
-            <a href="#member-mall" class="block py-2 hover:text-gold mobile-link">LINE 點數商城</a>
-            <button id="mobile-login-btn" class="w-full text-left py-2 text-gold font-medium border-t border-cream/10 mt-2 pt-3">會員登入</button>
-        </div>
-    </header>
-
-    <!-- ==================== 2. Split Hero Section (完全對齊 17_01.jpeg) ==================== -->
-    <section id="brand-home" class="w-full grid grid-cols-1 lg:grid-cols-12 min-h-[540px] lg:min-h-[600px] border-b border-forest/10">
-
-        <!-- 左欄 (~45% / 5 欄)：台灣雲霧山林意象 + 品牌主標 -->
-        <div class="lg:col-span-5 hero-mist-bg relative overflow-hidden flex items-center px-6 sm:px-10 lg:px-14 py-16 lg:py-20 text-cream">
-            <!-- 多層次山巒與雲霧 SVG 插畫背景 -->
-            <svg class="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="mist1" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#D6E4DC" stop-opacity="0.35"/>
-                        <stop offset="100%" stop-color="#1E352F" stop-opacity="0.05"/>
-                    </linearGradient>
-                    <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#3A5B50"/>
-                        <stop offset="100%" stop-color="#142420"/>
-                    </linearGradient>
-                </defs>
-                <path d="M0 320 Q 180 180, 380 260 T 800 220 L 800 600 L 0 600 Z" fill="url(#mist1)"/>
-                <path d="M-50 380 Q 160 220, 340 310 T 850 280 L 850 600 L -50 600 Z" fill="#2A4840" opacity="0.65"/>
-                <path d="M-20 430 Q 220 290, 440 390 T 820 350 L 820 600 L -20 600 Z" fill="url(#mtn1)" opacity="0.85"/>
-                <ellipse cx="320" cy="370" rx="340" ry="42" fill="#E5EFE9" fill-opacity="0.16"/>
-                <ellipse cx="620" cy="300" rx="280" ry="35" fill="#E5EFE9" fill-opacity="0.12"/>
+        <!-- 右側功能按鈕 -->
+        <div class="flex items-center gap-3">
+          <button onclick="openModal('login-modal')" class="hidden sm:inline-flex items-center gap-1.5 text-sm text-cream hover:text-gold transition px-3 py-1.5">
+            <span>會員登入</span>
+          </button>
+          <button onclick="toggleCart(true)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-gold/15 border border-gold/40 text-gold hover:bg-gold hover:text-forest transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
             </svg>
-            <!-- 深森林綠柔和漸層遮罩確保文字清晰 -->
-            <div class="absolute inset-0 bg-gradient-to-r from-forest-dark/70 via-forest/45 to-forest-dark/30 pointer-events-none"></div>
-
-            <div class="relative z-10 max-w-md space-y-5">
-                <p class="text-sm sm:text-base tracking-[0.18em] text-cream/90 font-light">
-                    會旅行的種子・原鄉風土盛宴
-                </p>
-                <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-wide leading-snug text-white drop-shadow-sm">
-                    小椒主 MAQAW<br>官方網站
-                </h1>
-                <p class="text-base sm:text-lg text-cream/85 font-light tracking-wider">
-                    尋找你專屬的山林香氣
-                </p>
-
-                <div class="pt-3 flex flex-wrap items-center gap-3">
-                    <a href="#flavor-map" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-cream hover:bg-white text-forest-dark font-bold text-sm tracking-wide shadow-lg transition-all hover:translate-x-0.5">
-                        探索互動風味地圖
-                        <span class="text-base leading-none">→</span>
-                    </a>
-                    <button id="open-video-btn" class="inline-flex items-center gap-2 px-4 py-3 rounded-full border border-cream/35 hover:border-gold text-cream text-xs font-medium tracking-wider transition-colors bg-forest-dark/30 backdrop-blur-sm">
-                        <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        觀看 60 秒品牌故事
-                    </button>
-                </div>
-            </div>
+            <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gold text-forest-dark text-xs font-bold flex items-center justify-center">0</span>
+          </button>
+          <button onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-cream/25 text-cream">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
         </div>
-
-        <!-- 右欄 (~55% / 7 欄)：互動風味地圖面板 -->
-        <div id="flavor-map" class="lg:col-span-7 map-panel-bg relative overflow-hidden p-5 sm:p-7 flex flex-col justify-between min-h-[480px] lg:min-h-[600px]">
-            <!-- 左上標題與右上縮放控制 -->
-            <div class="relative z-20 flex items-start justify-between">
-                <div>
-                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest-dark tracking-wide">互動風味地圖</h2>
-                    <p class="text-xs text-forest/75 mt-0.5">點擊部落座標或卡片，探索原鄉山胡椒風土</p>
-                </div>
-                <div class="flex flex-col bg-white/90 rounded-lg shadow border border-forest/15 overflow-hidden">
-                    <button id="map-zoom-in" class="w-8 h-8 flex items-center justify-center text-forest font-bold hover:bg-cream transition-colors border-b border-forest/10" title="放大地圖">+</button>
-                    <button id="map-zoom-out" class="w-8 h-8 flex items-center justify-center text-forest font-bold hover:bg-cream transition-colors" title="縮小地圖">−</button>
-                </div>
-            </div>
-
-            <!-- 台灣立體浮雕 PNG 地圖 + 3 大部落標記與浮動資訊卡 -->
-            <div class="relative flex-1 flex items-center justify-center my-2 min-h-[340px]">
-                <div id="taiwan-map-stage" class="relative w-full max-w-[560px] h-[360px] sm:h-[420px] flex items-center justify-center no-select">
-
-                    <!-- 固定 3:4 比例台灣立體浮雕地形圖容器 -->
-                    <div class="relative h-full w-auto aspect-[3/4] flex items-center justify-center">
-                        <img
-                            id="taiwan-relief-img"
-                            src="./taiwan-relief.png"
-                            alt="台灣立體浮雕地形圖"
-                            class="h-full w-full object-contain drop-shadow-[0_12px_18px_rgba(30,53,47,0.28)] select-none pointer-events-none"
-                            onerror="this.classList.add('hidden'); document.getElementById('taiwan-map-fallback').classList.remove('hidden');"
-                        >
-                        <!-- 獨立預覽環境備援提示框（taiwan-relief.png 載入失敗時顯示） -->
-                        <div id="taiwan-map-fallback" class="hidden w-full h-full rounded-2xl border-2 border-dashed border-forest/35 bg-white/55 backdrop-blur-xs flex flex-col items-center justify-center text-center px-5 py-6 shadow-inner">
-                            <svg class="w-11 h-11 text-forest/55 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
-                            </svg>
-                            <p class="text-xs font-bold text-forest-dark leading-relaxed">
-                                請將 <code class="px-1.5 py-0.5 rounded bg-forest/10 text-forest">taiwan-relief.png</code> 與 <code class="px-1.5 py-0.5 rounded bg-forest/10 text-forest">index.html</code> 放於同一資料夾
-                            </p>
-                            <p class="text-[11px] text-forest/75 mt-1.5 leading-relaxed">
-                                （GitHub Pages 部署後自動顯示立體台灣地形圖）
-                            </p>
-                        </div>
-
-                        <!-- 座標 1：北境雲霧・泰雅部落 (馬告原豆) -->
-                        <button onclick="selectRegion('north')" data-pin="north" style="top: 22%; left: 66%;" class="absolute -translate-x-1/2 -translate-y-1/2 group z-20 focus:outline-none" aria-label="北境雲霧・泰雅部落">
-                            <span class="block w-5 h-5 rounded-full bg-gold border-2 border-white shadow-md group-hover:scale-125 transition-transform"></span>
-                            <span class="absolute inset-0 rounded-full bg-gold/45 animate-ping"></span>
-                        </button>
-
-                        <!-- 座標 2：縱谷海風・太魯閣 (馬告葉) -->
-                        <button onclick="selectRegion('east')" data-pin="east" style="top: 40%; left: 74%;" class="absolute -translate-x-1/2 -translate-y-1/2 group z-20 focus:outline-none" aria-label="縱谷海風・太魯閣">
-                            <span class="block w-4 h-4 rounded-full bg-gold border-2 border-white shadow-md group-hover:scale-125 transition-transform"></span>
-                        </button>
-
-                        <!-- 座標 3：南島暖陽・布農部落 (馬告根／莖) -->
-                        <button onclick="selectRegion('south')" data-pin="south" style="top: 63%; left: 57%;" class="absolute -translate-x-1/2 -translate-y-1/2 group z-20 focus:outline-none" aria-label="南島暖陽・布農部落">
-                            <span class="block w-4 h-4 rounded-full bg-gold border-2 border-white shadow-md group-hover:scale-125 transition-transform"></span>
-                        </button>
-                    </div>
-
-                    <!-- 浮動卡片 1 (桌機版顯示) -->
-                    <div onclick="selectRegion('north')" data-card="north" class="map-info-card active hidden sm:block absolute top-[8%] left-[1%] md:left-[0%] w-[205px] bg-forest text-cream rounded-xl p-3.5 border border-gold/40 cursor-pointer z-20">
-                        <div class="text-xs font-bold text-gold-soft tracking-wide">北境雲霧・泰雅部落</div>
-                        <div class="text-[11px] font-medium text-white mt-0.5">（馬告原豆）</div>
-                        <p class="text-[10px] text-cream/80 mt-1.5 leading-relaxed">
-                            香氣分析：檸檬、香茅、薑香<br>推薦產地：烏來馬告 / 泰雅部落
-                        </p>
-                    </div>
-
-                    <!-- 浮動卡片 2 (桌機版顯示) -->
-                    <div onclick="selectRegion('east')" data-card="east" class="map-info-card hidden sm:block absolute top-[35%] right-[0%] w-[195px] bg-forest text-cream rounded-xl p-3.5 border border-cream/20 cursor-pointer z-20">
-                        <div class="text-xs font-bold text-gold-soft tracking-wide">縱谷海風・太魯閣</div>
-                        <div class="text-[11px] font-medium text-white mt-0.5">（馬告葉）</div>
-                        <p class="text-[10px] text-cream/80 mt-1.5 leading-relaxed">
-                            香氣分析：柑橘、香茅、木質微辛<br>推薦產地：太魯閣 / 花蓮縱谷
-                        </p>
-                        <span class="inline-block mt-2 px-2.5 py-0.5 rounded bg-cream/15 text-[10px] text-cream font-medium">立即探索 →</span>
-                    </div>
-
-                    <!-- 浮動卡片 3 (桌機版顯示) -->
-                    <div onclick="selectRegion('south')" data-card="south" class="map-info-card hidden sm:block absolute bottom-[8%] right-[2%] w-[200px] bg-forest text-cream rounded-xl p-3.5 border border-cream/20 cursor-pointer z-20">
-                        <div class="text-xs font-bold text-gold-soft tracking-wide">南島暖陽・布農部落</div>
-                        <div class="text-[11px] font-medium text-white mt-0.5">（馬告根 / 莖）</div>
-                        <p class="text-[10px] text-cream/80 mt-1.5 leading-relaxed">
-                            香氣分析：檸檬、溫潤薑香、大地木質<br>推薦產地：布農部落 / 南島山林
-                        </p>
-                        <span class="inline-block mt-2 px-2.5 py-0.5 rounded bg-cream/15 text-[10px] text-cream font-medium">立即探索 →</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 底部浮動預覽卡 -->
-            <div id="map-bottom-preview" class="relative z-20 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 shadow-lg border border-forest/10 flex items-center justify-between gap-4 max-w-md w-full mx-auto lg:mx-0">
-                <!-- JavaScript 動態填入 -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 3. 六大功能模組 ==================== -->
-    <section class="py-14 sm:py-16 bg-cream border-b border-forest/10">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-dark text-center tracking-wider mb-10">
-                六大功能模組
-            </h2>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
-                <!-- 模組 1 -->
-                <a href="#brand-home" class="group bg-white rounded-2xl border border-forest/10 p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-gold transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-cream flex items-center justify-center text-gold mb-3 group-hover:bg-forest group-hover:text-gold-bright transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                    </div>
-                    <span class="text-sm font-bold text-forest-dark">1. 品牌首頁</span>
-                </a>
-
-                <!-- 模組 2 -->
-                <a href="#flavor-map" class="group bg-white rounded-2xl border border-forest/10 p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-gold transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-cream flex items-center justify-center text-gold mb-3 group-hover:bg-forest group-hover:text-gold-bright transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-                    </div>
-                    <span class="text-sm font-bold text-forest-dark">2. 互動風味地圖</span>
-                </a>
-
-                <!-- 模組 3 -->
-                <a href="#shop" class="group bg-white rounded-2xl border border-forest/10 p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-gold transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-cream flex items-center justify-center text-gold mb-3 group-hover:bg-forest group-hover:text-gold-bright transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-                    </div>
-                    <span class="text-sm font-bold text-forest-dark">3. 全球線上直營</span>
-                </a>
-
-                <!-- 模組 4 -->
-                <a href="#recipes" class="group bg-white rounded-2xl border border-forest/10 p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-gold transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-cream flex items-center justify-center text-gold mb-3 group-hover:bg-forest group-hover:text-gold-bright transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                    </div>
-                    <span class="text-sm font-bold text-forest-dark">4. 私房食譜指南</span>
-                </a>
-
-                <!-- 模組 5 -->
-                <a href="#sustainability" class="group bg-white rounded-2xl border border-forest/10 p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-gold transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-cream flex items-center justify-center text-gold mb-3 group-hover:bg-forest group-hover:text-gold-bright transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    </div>
-                    <span class="text-sm font-bold text-forest-dark">5. 永續溯源履歷</span>
-                </a>
-
-                <!-- 模組 6 -->
-                <a href="#member-mall" class="group bg-white rounded-2xl border border-forest/10 p-5 flex flex-col items-center text-center shadow-sm hover:shadow-md hover:border-gold transition-all">
-                    <div class="w-11 h-11 rounded-xl bg-cream flex items-center justify-center text-gold mb-3 group-hover:bg-forest group-hover:text-gold-bright transition-colors">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                    </div>
-                    <span class="text-sm font-bold text-forest-dark">6. 會員點數商城</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 4. 全球線上直營 (#shop) ==================== -->
-    <section id="shop" class="py-20 bg-cream-warm border-b border-forest/10">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                <div>
-                    <span class="text-gold font-bold tracking-[0.2em] text-xs uppercase">03｜Global Direct Store</span>
-                    <h2 class="font-serif text-3xl font-bold text-forest-dark mt-1">全球線上直營</h2>
-                </div>
-                <p class="text-sm text-charcoal/70">產地直送・低溫鎖香，將台灣原鄉的山林氣息送到全球餐桌。</p>
-            </div>
-
-            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- 由 JS 渲染 4 款核心產品 -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 5. 私房食譜指南 (#recipes) ==================== -->
-    <section id="recipes" class="py-20 bg-cream border-b border-forest/10">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-gold font-bold tracking-[0.2em] text-xs uppercase">04｜Signature Recipes</span>
-                <h2 class="font-serif text-3xl font-bold text-forest-dark mt-1">私房食譜指南</h2>
-                <p class="text-sm text-charcoal/70 mt-2">三道簡單上手的原鄉風味料理，讓日常餐桌多一點檸檬清香與微辛層次。</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-                <!-- 食譜 1 -->
-                <article class="bg-white rounded-2xl border border-forest/10 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                    <div class="h-44 bg-gradient-to-br from-[#2B4A42] to-[#1E352F] p-6 flex flex-col justify-between text-cream">
-                        <span class="inline-block w-fit px-3 py-1 rounded-full bg-gold/20 text-gold-soft text-[11px]">烤箱料理・25 分鐘</span>
-                        <h3 class="font-serif text-xl font-bold">原民馬告烤雞翅</h3>
-                    </div>
-                    <div class="p-6 space-y-3 text-sm text-charcoal/80">
-                        <p>以現磨馬告原豆、海鹽與少許蒜泥醃製雞翅 20 分鐘，烤至金黃酥脆後再撒上一點馬告檸檬碎。</p>
-                        <div class="text-xs text-forest font-bold pt-2 border-t border-forest/10">使用風味：北境雲霧・馬告原豆</div>
-                    </div>
-                </article>
-
-                <!-- 食譜 2 -->
-                <article class="bg-white rounded-2xl border border-forest/10 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                    <div class="h-44 bg-gradient-to-br from-[#4F7566] to-[#2A4840] p-6 flex flex-col justify-between text-cream">
-                        <span class="inline-block w-fit px-3 py-1 rounded-full bg-gold/20 text-gold-soft text-[11px]">清涼特調・5 分鐘</span>
-                        <h3 class="font-serif text-xl font-bold">山胡椒檸檬氣泡飲</h3>
-                    </div>
-                    <div class="p-6 space-y-3 text-sm text-charcoal/80">
-                        <p>將馬告葉冷萃茶汁與蜂蜜、新鮮黃檸檬片倒入氣泡水中，午後一口喝進如森林晨霧般的清醒。</p>
-                        <div class="text-xs text-forest font-bold pt-2 border-t border-forest/10">使用風味：縱谷海風・馬告葉</div>
-                    </div>
-                </article>
-
-                <!-- 食譜 3 -->
-                <article class="bg-white rounded-2xl border border-forest/10 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
-                    <div class="h-44 bg-gradient-to-br from-[#1E352F] to-[#3B594C] p-6 flex flex-col justify-between text-cream">
-                        <span class="inline-block w-fit px-3 py-1 rounded-full bg-gold/20 text-gold-soft text-[11px]">暖心湯品・45 分鐘</span>
-                        <h3 class="font-serif text-xl font-bold">馬告溫潤燉雞湯</h3>
-                    </div>
-                    <div class="p-6 space-y-3 text-sm text-charcoal/80">
-                        <p>以布農部落馬告根莖與土雞腿小火慢燉，起鍋前 5 分鐘輕拍數粒馬告原豆入鍋，湯頭甘甜不油膩。</p>
-                        <div class="text-xs text-forest font-bold pt-2 border-t border-forest/10">使用風味：南島暖陽・馬告根 / 莖</div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 6. 永續溯源履歷 (#sustainability) ==================== -->
-    <section id="sustainability" class="py-20 bg-forest text-cream border-b border-gold/30">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-6 space-y-5">
-                <span class="text-gold font-bold tracking-[0.2em] text-xs uppercase">05｜Sustainability & Traceability</span>
-                <h2 class="font-serif text-3xl font-bold">永續溯源履歷</h2>
-                <p class="text-cream/80 text-sm sm:text-base leading-relaxed font-light">
-                    每一批小椒主 MAQAW 皆與部落友善農友契作，採用不傷林木的生態採收法與全株循環利用（果實入菜、葉片製茶、修枝製香），讓山林與原鄉經濟永續共生。
-                </p>
-                <div class="grid grid-cols-3 gap-4 pt-3">
-                    <div class="bg-forest-dark/60 border border-gold/20 rounded-xl p-4">
-                        <div class="font-serif text-2xl font-bold text-gold-bright">100%</div>
-                        <div class="text-xs text-cream/70 mt-1">台灣原生種契作</div>
-                    </div>
-                    <div class="bg-forest-dark/60 border border-gold/20 rounded-xl p-4">
-                        <div class="font-serif text-2xl font-bold text-gold-bright">3+</div>
-                        <div class="text-xs text-cream/70 mt-1">合作原鄉部落</div>
-                    </div>
-                    <div class="bg-forest-dark/60 border border-gold/20 rounded-xl p-4">
-                        <div class="font-serif text-2xl font-bold text-gold-bright">0%</div>
-                        <div class="text-xs text-cream/70 mt-1">農藥與化學添加</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 互動式溯源批號查詢 -->
-            <div class="lg:col-span-6 bg-cream text-charcoal rounded-2xl p-6 sm:p-8 shadow-xl">
-                <h3 class="font-serif text-xl font-bold text-forest-dark mb-2">產地批次履歷查詢（展示版）</h3>
-                <p class="text-xs text-charcoal/70 mb-4">輸入包裝上的批號（例如：<code class="bg-cream-warm px-1.5 py-0.5 rounded font-bold text-forest">MQ-2026-UL01</code>）即可檢視溯源資料。</p>
-                <div class="flex flex-col sm:flex-row gap-3">
-                    <input id="batch-input" type="text" value="MQ-2026-UL01" placeholder="請輸入批號" class="flex-1 px-4 py-2.5 rounded-xl border border-forest/20 text-sm focus:outline-none focus:border-gold">
-                    <button id="batch-search-btn" class="px-6 py-2.5 rounded-xl bg-forest hover:bg-forest-light text-cream font-bold text-sm transition-colors">
-                        查詢履歷
-                    </button>
-                </div>
-                <div id="batch-result" class="mt-5 p-4 rounded-xl bg-cream-warm border border-forest/10 text-xs space-y-1.5 text-forest-dark">
-                    <div class="font-bold text-sm text-forest">✓ 驗證通過｜新北烏來・泰雅部落友善採收</div>
-                    <div>採收日期：2026 / 07 / 18 ｜ 海拔：680m</div>
-                    <div>檢驗結果：SGS 農藥殘留未檢出、檸檬醛含量合格</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 7. 會員點數商城 / LINE 綁定 (#member-mall) ==================== -->
-    <section id="member-mall" class="py-20 bg-cream">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="rounded-3xl bg-white border border-forest/10 shadow-md p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
-                <div class="space-y-3 text-center md:text-left">
-                    <span class="text-gold font-bold tracking-[0.2em] text-xs uppercase">06｜Member Points Mall</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-dark">LINE 會員點數商城</h2>
-                    <p class="text-sm text-charcoal/75 max-w-lg leading-relaxed">
-                        綁定《小椒主 MAQAW》LINE 官方帳號，每一次消費與掃碼溯源都能累積「山林點數」，免費兌換限定試香組、私房食譜書與快閃體驗券。
-                    </p>
-                </div>
-                <div class="flex flex-col gap-3 w-full md:w-auto shrink-0">
-                    <button id="open-line-btn" class="px-8 py-3.5 rounded-full bg-[#06C755] hover:bg-[#05b34c] text-white font-bold text-sm shadow-sm transition-colors text-center">
-                        綁定 LINE 官方帳號
-                    </button>
-                    <button onclick="document.getElementById('open-login-btn').click()" class="px-8 py-3.5 rounded-full border border-forest/25 hover:border-forest text-forest font-bold text-sm transition-colors text-center">
-                        會員登入 / 註冊
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 頁尾 (Footer) ==================== -->
-    <footer class="bg-forest text-cream/80 py-10 border-t-2 border-gold/60">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-            <div class="flex items-center gap-3">
-                <span class="font-serif text-lg font-bold text-cream">小椒主 <span class="text-gold">MAQAW</span></span>
-                <span class="text-cream/30">|</span>
-                <span class="text-xs">台灣原生山胡椒生活品牌</span>
-            </div>
-            <div class="text-xs text-cream/60 text-center md:text-right">
-                © 2026 小椒主 MAQAW. All Rights Reserved.
-            </div>
-        </div>
-    </footer>
-
-    <!-- ==================== 彈窗：60 秒品牌故事影片預留區 ==================== -->
-    <div id="video-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="relative w-full max-w-4xl bg-forest-dark rounded-2xl border border-gold/40 shadow-2xl overflow-hidden">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gold/20">
-                <h3 class="font-serif text-lg text-cream">《小椒主 MAQAW》60 秒品牌故事</h3>
-                <button id="close-video-btn" class="text-cream/70 hover:text-gold text-2xl leading-none">&times;</button>
-            </div>
-            <div class="relative aspect-video bg-black flex flex-col items-center justify-center text-center p-8">
-                <!--
-                <video controls autoplay class="w-full h-full object-cover">
-                    <source src="maqaw-60s-story.mp4" type="video/mp4">
-                </video>
-                -->
-                <div class="w-16 h-16 rounded-full border-2 border-gold flex items-center justify-center mb-4">
-                    <svg class="w-7 h-7 text-gold ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </div>
-                <p class="font-serif text-lg text-cream mb-1">60 秒開場影片預留區</p>
-                <p class="text-xs text-cream/60 max-w-md">
-                    影片完成後，將檔案命名為 <code class="text-gold">maqaw-60s-story.mp4</code> 放進 GitHub 根目錄並解除上方註解即可播放。
-                </p>
-            </div>
-        </div>
+      </div>
     </div>
 
-    <!-- ==================== 彈窗：會員登入 ==================== -->
-    <div id="login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-forest/10 relative">
-            <button id="close-login-btn" class="absolute top-4 right-4 text-charcoal/50 hover:text-forest text-2xl leading-none">&times;</button>
-            <h3 class="font-serif text-2xl font-bold text-forest-dark mb-1">會員登入</h3>
-            <p class="text-xs text-charcoal/60 mb-6">登入小椒主會員，查詢訂單與累積山林點數</p>
-            <form id="login-form" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-forest mb-1">電子信箱 / 手機號碼</label>
-                    <input type="text" required placeholder="hello@maqaw.tw" class="w-full px-4 py-2.5 rounded-xl border border-forest/20 text-sm focus:outline-none focus:border-gold">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-forest mb-1">密碼</label>
-                    <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-forest/20 text-sm focus:outline-none focus:border-gold">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-full bg-forest hover:bg-forest-light text-cream font-bold text-sm transition-colors">
-                    立即登入
-                </button>
-                <div id="login-toast" class="hidden text-center text-xs text-forest bg-sage-light py-2 rounded-lg font-medium">
-                    歡迎回來！已為您模擬登入成功。
-                </div>
-            </form>
+    <!-- 手機選單 -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-forest-dark border-t border-gold/30 px-6 py-4 space-y-3 text-cream text-sm">
+      <a href="#story" onclick="toggleMobileMenu()" class="block hover:text-gold">品牌故事</a>
+      <a href="#lifestyle" onclick="toggleMobileMenu()" class="block hover:text-gold">商品系列</a>
+      <a href="#map" onclick="toggleMobileMenu()" class="block hover:text-gold">互動風味地圖</a>
+      <a href="#sustainability" onclick="toggleMobileMenu()" class="block hover:text-gold">山林永續</a>
+      <a href="#recipes" onclick="toggleMobileMenu()" class="block hover:text-gold">食譜指南</a>
+      <a href="#shop" onclick="toggleMobileMenu()" class="block hover:text-gold">線上購物</a>
+      <a href="#line-points" onclick="toggleMobileMenu()" class="block hover:text-gold">LINE 點數商城</a>
+      <button onclick="openModal('login-modal'); toggleMobileMenu();" class="block text-gold font-medium pt-2 border-t border-cream/10 w-full text-left">會員登入</button>
+    </div>
+  </header>
+
+  <!-- 雙欄 Split Hero 首屏 -->
+  <section id="top" class="grid grid-cols-1 lg:grid-cols-12 min-h-[680px]">
+    <!-- 左欄：高山雲霧森林實景 -->
+    <div class="lg:col-span-5 hero-bg flex items-center px-8 sm:px-14 py-20 text-cream relative">
+      <div class="max-w-lg relative z-10">
+        <p class="text-gold-light tracking-[0.2em] text-sm sm:text-base font-medium mb-4">會旅行的種子・原鄉風土盛宴</p>
+        <h1 class="font-serif-tc text-4xl sm:text-5xl font-bold leading-tight mb-5 drop-shadow">
+          小椒主 MAQAW<br />官方網站
+        </h1>
+        <p class="text-cream/90 text-lg mb-8 leading-relaxed">尋找你專屬的山林香氣</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#map" class="inline-flex items-center gap-2 bg-cream text-forest font-bold px-6 py-3 rounded-full hover:bg-gold hover:text-forest-dark transition shadow-lg">
+            探索互動風味地圖 →
+          </a>
+          <button onclick="openModal('video-modal')" class="inline-flex items-center gap-2 border border-cream/50 text-cream px-5 py-3 rounded-full hover:border-gold hover:text-gold transition backdrop-blur-sm">
+            ▶ 觀看 60 秒品牌故事
+          </button>
         </div>
+      </div>
     </div>
 
-    <!-- ==================== 側邊抽屜：購物車 ==================== -->
-    <div id="cart-backdrop" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs"></div>
-    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream shadow-2xl transform translate-x-full flex flex-col border-l border-forest/15">
-        <div class="px-6 py-4 bg-forest text-cream flex items-center justify-between border-b-2 border-gold">
-            <h3 class="font-serif text-lg font-bold">線上購物車</h3>
-            <button id="close-cart-btn" class="text-cream/80 hover:text-gold text-2xl leading-none">&times;</button>
+    <!-- 右欄：真實立體台灣地形互動風味地圖 -->
+    <div id="map" class="lg:col-span-7 bg-gradient-to-br from-[#D8E7DF] via-sage to-[#BDD3C8] relative overflow-hidden px-4 sm:px-10 py-10 flex flex-col justify-between">
+      <div class="relative z-10 flex items-center justify-between mb-4">
+        <div>
+          <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-forest">互動風味地圖</h2>
+          <p class="text-forest/75 text-sm mt-1">點擊部落座標或卡片，探索原鄉山胡椒風土</p>
         </div>
-        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-3"></div>
-        <div class="p-6 bg-white border-t border-forest/10 space-y-4">
-            <div class="flex items-center justify-between font-bold text-forest-dark">
-                <span>小計金額</span>
-                <span id="cart-total" class="font-serif text-xl text-gold">NT$ 0</span>
-            </div>
-            <button id="checkout-btn" class="w-full py-3.5 rounded-full bg-forest hover:bg-forest-light text-cream font-bold text-sm tracking-wide transition-colors">
-                模擬結帳送出
+        <div class="flex flex-col gap-1.5 bg-white/80 backdrop-blur rounded-xl p-1.5 shadow">
+          <button onclick="zoomMap(0.1)" class="w-8 h-8 rounded-lg hover:bg-forest hover:text-cream font-bold text-forest transition">+</button>
+          <button onclick="zoomMap(-0.1)" class="w-8 h-8 rounded-lg hover:bg-forest hover:text-cream font-bold text-forest transition">−</button>
+        </div>
+      </div>
+
+      <!-- 地圖與三張拉開間距的卡片容器 -->
+      <div class="relative flex-1 flex items-center justify-center min-h-[480px] my-2">
+        <div id="map-zoom-wrapper" class="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[3/4] transition-transform duration-300 ease-out">
+          <img
+            src="./taiwan-relief.png"
+            alt="台灣立體浮雕地形圖"
+            class="w-full h-full object-contain drop-shadow-2xl select-none"
+          />
+
+          <!-- 座標點：泰雅（北） -->
+          <button onclick="selectRegion('atayal')" class="pin-pulse absolute top-[21%] left-[63%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gold border-2 border-white hover:scale-125 transition z-20" title="北境雲霧・泰雅部落"></button>
+          <!-- 座標點：太魯閣（東） -->
+          <button onclick="selectRegion('taroko')" class="pin-pulse absolute top-[39%] left-[72%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gold border-2 border-white hover:scale-125 transition z-20" title="縱谷海風・太魯閣"></button>
+          <!-- 座標點：布農（南） -->
+          <button onclick="selectRegion('bunun')" class="pin-pulse absolute top-[62%] left-[57%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gold border-2 border-white hover:scale-125 transition z-20" title="南島暖陽・布農部落"></button>
+        </div>
+
+        <!-- 桌面版浮動資訊卡（已拉開間距，不擋中央山脈） -->
+        <button onclick="selectRegion('atayal')" class="hidden md:block text-left absolute top-6 left-2 lg:left-4 w-52 bg-forest/95 text-cream rounded-2xl p-4 shadow-xl border border-gold/40 hover:border-gold transition z-30">
+          <p class="font-bold text-gold text-sm">北境雲霧・泰雅部落</p>
+          <p class="text-xs text-cream/80 mt-1">（馬告原豆）</p>
+          <p class="text-xs text-cream/75 mt-2">香氣分析：檸檬、香茅、薑香</p>
+        </button>
+
+        <button onclick="selectRegion('taroko')" class="hidden md:block text-left absolute top-[30%] right-2 lg:right-4 w-52 bg-forest/95 text-cream rounded-2xl p-4 shadow-xl border border-gold/40 hover:border-gold transition z-30">
+          <p class="font-bold text-gold text-sm">縱谷海風・太魯閣</p>
+          <p class="text-xs text-cream/80 mt-1">（馬告葉）</p>
+          <p class="text-xs text-cream/75 mt-2">香氣分析：柑橘、香茅、木質微辛</p>
+        </button>
+
+        <button onclick="selectRegion('bunun')" class="hidden md:block text-left absolute bottom-20 right-2 lg:right-4 w-52 bg-forest/95 text-cream rounded-2xl p-4 shadow-xl border border-gold/40 hover:border-gold transition z-30">
+          <p class="font-bold text-gold text-sm">南島暖陽・布農部落</p>
+          <p class="text-xs text-cream/80 mt-1">（馬告根／莖）</p>
+          <p class="text-xs text-cream/75 mt-2">香氣分析：檸檬、溫潤薑香、大地木質</p>
+        </button>
+      </div>
+
+      <!-- 底部即時預覽卡 -->
+      <div class="relative z-20 bg-white/95 backdrop-blur rounded-2xl p-4 shadow-lg border border-forest/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <p id="region-title" class="font-bold text-forest text-base">[北境雲霧] 野生馬告原豆</p>
+          <p id="region-desc" class="text-sm text-forest/75 mt-0.5">香氣分析：檸檬、香茅、薑香｜產地：烏來／泰雅部落</p>
+        </div>
+        <a href="#shop" class="shrink-0 bg-forest text-cream text-sm font-medium px-5 py-2.5 rounded-full hover:bg-gold hover:text-forest-dark transition">
+          立即探索
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 六大功能模組 -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <h2 class="font-serif-tc text-2xl sm:text-3xl font-bold text-center text-forest mb-8">六大功能模組</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <a href="#top" class="bg-white rounded-2xl p-5 text-center shadow-sm border border-forest/10 hover:border-gold hover:shadow-md transition">
+        <div class="text-2xl mb-2">🏠</div>
+        <p class="font-bold text-sm text-forest">1. 品牌首頁</p>
+      </a>
+      <a href="#map" class="bg-white rounded-2xl p-5 text-center shadow-sm border border-forest/10 hover:border-gold hover:shadow-md transition">
+        <div class="text-2xl mb-2">🗺️</div>
+        <p class="font-bold text-sm text-forest">2. 互動風味地圖</p>
+      </a>
+      <a href="#shop" class="bg-white rounded-2xl p-5 text-center shadow-sm border border-forest/10 hover:border-gold hover:shadow-md transition">
+        <div class="text-2xl mb-2">🌐</div>
+        <p class="font-bold text-sm text-forest">3. 全球線上直營</p>
+      </a>
+      <a href="#recipes" class="bg-white rounded-2xl p-5 text-center shadow-sm border border-forest/10 hover:border-gold hover:shadow-md transition">
+        <div class="text-2xl mb-2">📖</div>
+        <p class="font-bold text-sm text-forest">4. 私房食譜指南</p>
+      </a>
+      <a href="#sustainability" class="bg-white rounded-2xl p-5 text-center shadow-sm border border-forest/10 hover:border-gold hover:shadow-md transition">
+        <div class="text-2xl mb-2">🌱</div>
+        <p class="font-bold text-sm text-forest">5. 永續溯源履歷</p>
+      </a>
+      <a href="#line-points" class="bg-white rounded-2xl p-5 text-center shadow-sm border border-forest/10 hover:border-gold hover:shadow-md transition">
+        <div class="text-2xl mb-2">🎁</div>
+        <p class="font-bold text-sm text-forest">6. 會員點數商城</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- 品牌故事 -->
+  <section id="story" class="bg-forest text-cream py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-gold tracking-[0.25em] text-xs font-medium mb-2">BRAND STORY</p>
+      <h2 class="font-serif-tc text-3xl sm:text-4xl font-bold mb-6">會旅行的種子・原鄉風土盛宴</h2>
+      <p class="text-cream/85 leading-relaxed text-base sm:text-lg max-w-3xl mx-auto">
+        「MAQAW」是台灣山林裡最富層次的原生香料，融合檸檬、香茅與溫潤薑香。小椒主與原鄉部落攜手合作，從友善採收、日曬處理到全植萃生活應用，把台灣中央山脈的呼吸封存進每一瓶風味與香氛之中。
+      </p>
+    </div>
+  </section>
+
+  <!-- 全球線上直營（對接 product-1~3.jpeg） -->
+  <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <p class="text-gold-dark tracking-[0.2em] text-xs font-bold mb-1">03 / GLOBAL DIRECT STORE</p>
+        <h2 class="font-serif-tc text-3xl font-bold text-forest">全球線上直營</h2>
+      </div>
+      <p class="text-sm text-forest/70">產地直採・低溫保鮮・將台灣原鄉的山林香氣直送全球餐桌</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+      <!-- 商品 1 -->
+      <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-forest/10 hover:shadow-xl transition flex flex-col">
+        <div class="aspect-square bg-cream-dark overflow-hidden">
+          <img src="./product-1.jpeg" alt="特選台灣馬告原豆（整顆 45g）" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="text-xs text-gold-dark font-bold tracking-wider">北境雲霧・泰雅部落</span>
+          <h3 class="font-serif-tc text-xl font-bold text-forest mt-1">特選台灣馬告原豆（整顆）</h3>
+          <p class="text-sm text-forest/70 mt-2 flex-1">100% 自然野採、嚴選日曬，檸檬與香茅辛香層次飽滿｜淨重 45g</p>
+          <div class="flex items-center justify-between mt-5 pt-4 border-t border-forest/10">
+            <span class="text-xl font-bold text-forest">NT$ 380</span>
+            <button onclick="addToCart('特選台灣馬告原豆（整顆 45g）', 380)" class="bg-forest text-cream text-sm font-medium px-5 py-2.5 rounded-full hover:bg-gold hover:text-forest-dark transition">
+              加入購物車
             </button>
-            <div id="checkout-toast" class="hidden text-center text-xs text-forest bg-sage-light py-2.5 rounded-xl font-medium">
-                已模擬完成訂單！感謝支持台灣原鄉山林品牌。
-            </div>
+          </div>
         </div>
-    </aside>
+      </article>
 
-    <!-- ==================== JavaScript 互動邏輯 ==================== -->
-    <script>
-        // 1. 基本防複製 / 右鍵保護
-        document.addEventListener('contextmenu', (e) => {
-            if (e.target.closest('.no-select') || e.target.tagName === 'SVG') {
-                e.preventDefault();
-            }
-        });
+      <!-- 商品 2 -->
+      <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-forest/10 hover:shadow-xl transition flex flex-col">
+        <div class="aspect-square bg-cream-dark overflow-hidden">
+          <img src="./product-2.jpeg" alt="研磨馬告原豆瓶（附 3D 小椒主公仔蓋 40g）" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="text-xs text-gold-dark font-bold tracking-wider">限定 IP・研磨瓶</span>
+          <h3 class="font-serif-tc text-xl font-bold text-forest mt-1">研磨馬告原豆瓶（公仔蓋）</h3>
+          <p class="text-sm text-forest/70 mt-2 flex-1">陶瓷研磨頭粗細可調，附可拆卸 3D 小椒主公仔防塵蓋｜淨重 40g</p>
+          <div class="flex items-center justify-between mt-5 pt-4 border-t border-forest/10">
+            <span class="text-xl font-bold text-forest">NT$ 520</span>
+            <button onclick="addToCart('研磨馬告原豆瓶（公仔蓋 40g）', 520)" class="bg-forest text-cream text-sm font-medium px-5 py-2.5 rounded-full hover:bg-gold hover:text-forest-dark transition">
+              加入購物車
+            </button>
+          </div>
+        </div>
+      </article>
 
-        // 2. 手機版選單
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-        document.querySelectorAll('.mobile-link').forEach(a => {
-            a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-        });
+      <!-- 商品 3 -->
+      <article class="bg-white rounded-3xl overflow-hidden shadow-sm border border-forest/10 hover:shadow-xl transition flex flex-col">
+        <div class="aspect-square bg-cream-dark overflow-hidden">
+          <img src="./product-3.jpeg" alt="馬告葉香草鹽（65g）" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <span class="text-xs text-gold-dark font-bold tracking-wider">縱谷海風・太魯閣</span>
+          <h3 class="font-serif-tc text-xl font-bold text-forest mt-1">馬告葉香草鹽</h3>
+          <p class="text-sm text-forest/70 mt-2 flex-1">天然海鹽、日曬馬告與原生香草葉調和，烤肉沾拌萬用｜淨重 65g</p>
+          <div class="flex items-center justify-between mt-5 pt-4 border-t border-forest/10">
+            <span class="text-xl font-bold text-forest">NT$ 420</span>
+            <button onclick="addToCart('馬告葉香草鹽（65g）', 420)" class="bg-forest text-cream text-sm font-medium px-5 py-2.5 rounded-full hover:bg-gold hover:text-forest-dark transition">
+              加入購物車
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
 
-        // 3. 互動風味地圖資料與邏輯
-        const mapRegions = {
-            north: {
-                id: 'north',
-                tag: '[北境雲霧]',
-                title: '野生馬告原豆',
-                tribe: '泰雅部落・烏來馬告',
-                aroma: '香氣分析：檸檬、香茅、薑香',
-                productId: 'p1'
-            },
-            east: {
-                id: 'east',
-                tag: '[縱谷海風]',
-                title: '太魯閣馬告葉',
-                tribe: '太魯閣族・花蓮秀林',
-                aroma: '香氣分析：柑橘、香茅、木質氣息',
-                productId: 'p2'
-            },
-            south: {
-                id: 'south',
-                tag: '[南島暖陽]',
-                title: '布農馬告根 / 莖',
-                tribe: '布農部落・中央山脈南段',
-                aroma: '香氣分析：檸檬、薑香、溫潤草本',
-                productId: 'p3'
-            }
-        };
+  <!-- 生活保養系列橫幅（對接 lifestyle-series.jpeg） -->
+  <section id="lifestyle" class="bg-cream-dark py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <p class="text-gold-dark tracking-[0.2em] text-xs font-bold mb-1">LIFESTYLE & BOTANICAL CARE</p>
+        <h2 class="font-serif-tc text-3xl font-bold text-forest">從產地到生活｜全植萃保養香氛系列</h2>
+        <p class="text-sm text-forest/75 mt-2">洗沐洗手系列、純精油、純露防蚊噴霧、沐浴鹽手工皂、天然線香與植萃面膜</p>
+      </div>
+      <div class="rounded-3xl overflow-hidden shadow-xl border border-forest/10 bg-white">
+        <img
+          src="./lifestyle-series.jpeg"
+          alt="小椒主 MAQAW 生活保養與香氛系列大合照"
+          class="w-full h-auto object-cover"
+        />
+      </div>
+    </div>
+  </section>
 
-        const bottomPreviewEl = document.getElementById('map-bottom-preview');
+  <!-- 私房食譜指南 -->
+  <section id="recipes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-10">
+      <p class="text-gold-dark tracking-[0.2em] text-xs font-bold mb-1">04 / SECRET RECIPES</p>
+      <h2 class="font-serif-tc text-3xl font-bold text-forest">私房食譜指南</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-forest/10">
+        <h3 class="font-serif-tc text-xl font-bold text-forest">馬告原汁燉土雞湯</h3>
+        <p class="text-sm text-forest/75 mt-3 leading-relaxed">將土雞腿川燙後，加入拍碎的野生馬告原豆、老薑片與少許米酒，小火慢燉 40 分鐘，湯頭清甜回甘。</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-forest/10">
+        <h3 class="font-serif-tc text-xl font-bold text-forest">馬告葉香草鹽炙燒五花肉</h3>
+        <p class="text-sm text-forest/75 mt-3 leading-relaxed">豬五花薄切片乾煎至金黃焦脆，起鍋前均勻撒上馬告葉香草鹽，逼出柑橘與木質辛香，解膩開胃。</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-forest/10">
+        <h3 class="font-serif-tc text-xl font-bold text-forest">馬告蜂蜜檸檬氣泡飲</h3>
+        <p class="text-sm text-forest/75 mt-3 leading-relaxed">取 5 顆馬告輕壓出香氣，搭配百花蜜、新鮮檸檬汁與氣泡水，炎夏午後立刻喚醒神清氣爽。</p>
+      </div>
+    </div>
+  </section>
 
-        function selectRegion(regionKey) {
-            const data = mapRegions[regionKey] || mapRegions.north;
+  <!-- 永續溯源履歷 -->
+  <section id="sustainability" class="bg-forest text-cream py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-gold tracking-[0.2em] text-xs font-bold mb-1">05 / TRACEABILITY</p>
+      <h2 class="font-serif-tc text-3xl font-bold mb-4">永續溯源履歷</h2>
+      <p class="text-cream/80 text-sm mb-6">輸入包裝上的批次編號（範例：<code class="text-gold font-mono">MQ2025-01</code>），即可查詢採收部落與檢驗資訊。</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+        <input id="batch-input" type="text" placeholder="請輸入批次編號，例如 MQ2025-01" class="flex-1 px-4 py-3 rounded-full text-forest bg-cream focus:outline-none focus:ring-2 focus:ring-gold" />
+        <button onclick="checkBatch()" class="bg-gold text-forest-dark font-bold px-6 py-3 rounded-full hover:bg-gold-light transition">查詢溯源</button>
+      </div>
+      <div id="batch-result" class="hidden mt-6 bg-forest-dark/90 border border-gold/40 rounded-2xl p-5 text-left text-sm max-w-lg mx-auto"></div>
+    </div>
+  </section>
 
-            document.querySelectorAll('.map-info-card').forEach(card => {
-                card.classList.toggle('active', card.dataset.card === regionKey);
-            });
+  <!-- LINE 點數商城 -->
+  <section id="line-points" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center">
+    <p class="text-gold-dark tracking-[0.2em] text-xs font-bold mb-1">06 / LINE POINTS</p>
+    <h2 class="font-serif-tc text-3xl font-bold text-forest mb-3">LINE 點數商城</h2>
+    <p class="text-forest/75 text-sm sm:text-base max-w-2xl mx-auto mb-6">綁定小椒主官方 LINE 帳號，消費累積點數即可兌換限量馬告香氛試用組與部落體驗券。</p>
+    <button onclick="openModal('login-modal')" class="bg-[#06C755] text-white font-bold px-8 py-3 rounded-full shadow hover:opacity-90 transition">
+      綁定會員・領取迎賓點數
+    </button>
+  </section>
 
-            bottomPreviewEl.innerHTML = `
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-12 h-12 rounded-xl bg-forest text-gold flex items-center justify-center shrink-0 shadow-sm">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3c4.97 0 9 4.03 9 9 0 3.5-2 6.5-5 8-3 1.5-7 1.5-10 0C3 18.5 3 12 3 12c0-4.97 4.03-9 9-9z"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="text-sm font-bold text-forest-dark truncate">${data.tag} ${data.title}</div>
-                        <div class="text-xs text-charcoal/70 truncate mt-0.5">${data.aroma}</div>
-                    </div>
-                </div>
-                <button onclick="addToCart('${data.productId}')" class="px-4 py-2 rounded-lg bg-forest hover:bg-forest-light text-cream text-xs font-bold shrink-0 transition-colors">
-                    立即探索
-                </button>
-            `;
-        }
-        selectRegion('north');
+  <!-- 頁尾 -->
+  <footer class="bg-forest-dark text-cream/75 border-t border-gold/30 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>© 2026 小椒主 MAQAW. All rights reserved.</p>
+      <p>台灣原生山胡椒生活品牌｜會旅行的種子・原鄉風土盛宴</p>
+    </div>
+  </footer>
 
-        // 地圖縮放按鈕
-        let mapScale = 1;
-        const mapStage = document.getElementById('taiwan-map-stage');
-        document.getElementById('map-zoom-in').addEventListener('click', () => {
-            mapScale = Math.min(1.25, mapScale + 0.12);
-            mapStage.style.transform = `scale(${mapScale})`;
-        });
-        document.getElementById('map-zoom-out').addEventListener('click', () => {
-            mapScale = Math.max(0.85, mapScale - 0.12);
-            mapStage.style.transform = `scale(${mapScale})`;
-        });
+  <!-- 購物車側邊抽屜 -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-cream text-forest shadow-2xl flex flex-col">
+      <div class="p-5 bg-forest text-cream flex items-center justify-between">
+        <h3 class="font-serif-tc font-bold text-lg">購物車清單</h3>
+        <button onclick="toggleCart(false)" class="text-cream/80 hover:text-gold text-xl">✕</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3 text-sm">
+        <p class="text-forest/60 text-center py-8">目前購物車是空的</p>
+      </div>
+      <div class="p-5 border-t border-forest/15 bg-white">
+        <div class="flex items-center justify-between font-bold text-lg mb-4">
+          <span>小計</span>
+          <span id="cart-total">NT$ 0</span>
+        </div>
+        <button onclick="alert('訂單詢問已送出，感謝您支持小椒主 MAQAW！');" class="w-full bg-forest text-cream font-bold py-3 rounded-full hover:bg-gold hover:text-forest-dark transition">
+          送出訂購詢問
+        </button>
+      </div>
+    </div>
+  </div>
 
-        // 4. 全球線上直營產品與購物車
-        const products = [
-            { id: 'p1', name: '北境雲霧・馬告原豆', spec: '35g / 陶瓷研磨瓶', price: 480, desc: '泰雅部落野生採收，檸檬與香茅前調鮮明，現磨提鮮首選。', bg: 'from-[#1E352F] to-[#2E4F45]' },
-            { id: 'p2', name: '縱谷海風・馬告葉茶包', spec: '12入 / 無咖啡因', price: 520, desc: '太魯閣友善葉片低溫烘培，溫熱沖泡舒緩午後疲勞。', bg: 'from-[#2A4840] to-[#4A6B5C]' },
-            { id: 'p3', name: '南島暖陽・馬告漢方線香', spec: '20支 / 附木質香插', price: 680, desc: '循環利用修枝與根莖研磨製成，柔和木質香氣助眠舒壓。', bg: 'from-[#142420] to-[#2A4840]' },
-            { id: 'p4', name: '小椒主風味體驗禮盒', spec: '原豆＋葉茶＋線香全收錄', price: 1580, desc: '品牌典藏包裝，一次體驗台灣三大部落山胡椒風土。', bg: 'from-[#1E352F] to-[#C9A24D]/90' }
-        ];
+  <!-- 60 秒品牌故事影片彈窗 -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75">
+    <div class="bg-forest-dark border border-gold/40 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="p-4 flex items-center justify-between border-b border-cream/10">
+        <h3 class="text-gold font-bold">小椒主 MAQAW — 60 秒品牌故事</h3>
+        <button onclick="closeModal('video-modal')" class="text-cream hover:text-gold text-xl">✕</button>
+      </div>
+      <div class="p-8 text-center text-cream/85 text-sm">
+        <p class="mb-2">🎬 影片檔案預留區</p>
+        <p class="text-xs text-cream/60">將影片命名為 <code>maqaw-60s-story.mp4</code> 放進根目錄即可啟用播放。</p>
+      </div>
+    </div>
+  </div>
 
-        const productGrid = document.getElementById('product-grid');
-        productGrid.innerHTML = products.map(p => `
-            <div class="bg-white rounded-2xl border border-forest/10 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-                <div class="h-44 bg-gradient-to-br ${p.bg} p-5 flex flex-col justify-between text-cream no-select">
-                    <span class="text-[10px] tracking-[0.2em] uppercase text-gold-soft">MAQAW</span>
-                    <h3 class="font-serif text-lg font-bold">${p.name}</h3>
-                </div>
-                <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                    <div>
-                        <div class="text-xs font-medium text-gold mb-1">${p.spec}</div>
-                        <p class="text-xs text-charcoal/70 leading-relaxed">${p.desc}</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-forest/5">
-                        <span class="font-serif text-lg font-bold text-forest-dark">NT$ ${p.price}</span>
-                        <button onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-full bg-forest hover:bg-forest-light text-cream text-xs font-bold transition-colors">
-                            加入購物車
-                        </button>
-                    </div>
-                </div>
-            </div>
-        `).join('');
+  <!-- 會員登入彈窗 -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65">
+    <div class="bg-cream rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gold/30">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif-tc font-bold text-xl text-forest">會員登入</h3>
+        <button onclick="closeModal('login-modal')" class="text-forest/60 hover:text-forest text-xl">✕</button>
+      </div>
+      <input type="email" placeholder="電子郵件" class="w-full mb-3 px-4 py-2.5 rounded-xl border border-forest/20 bg-white focus:outline-none focus:ring-2 focus:ring-gold" />
+      <input type="password" placeholder="密碼" class="w-full mb-4 px-4 py-2.5 rounded-xl border border-forest/20 bg-white focus:outline-none focus:ring-2 focus:ring-gold" />
+      <button onclick="alert('示範模式：會員登入功能已就緒'); closeModal('login-modal');" class="w-full bg-forest text-cream font-bold py-2.5 rounded-full hover:bg-gold hover:text-forest-dark transition">
+        登入
+      </button>
+    </div>
+  </div>
 
-        let cart = [];
-        const cartDrawer = document.getElementById('cart-drawer');
-        const cartBackdrop = document.getElementById('cart-backdrop');
-        const cartBadge = document.getElementById('cart-badge');
-        const cartItemsEl = document.getElementById('cart-items');
-        const cartTotalEl = document.getElementById('cart-total');
-        const checkoutToast = document.getElementById('checkout-toast');
+  <script>
+    const regions = {
+      atayal: {
+        title: '[北境雲霧] 野生馬告原豆',
+        desc: '香氣分析：檸檬、香茅、薑香｜產地：烏來／泰雅部落'
+      },
+      taroko: {
+        title: '[縱谷海風] 太魯閣馬告葉',
+        desc: '香氣分析：柑橘、香茅、木質微辛｜產地：花蓮／太魯閣'
+      },
+      bunun: {
+        title: '[南島暖陽] 布農馬告根／莖',
+        desc: '香氣分析：檸檬、溫潤薑香、大地木質｜產地：南投・台東／布農部落'
+      }
+    };
 
-        function openCart() {
-            cartBackdrop.classList.remove('hidden');
-            cartDrawer.classList.remove('translate-x-full');
-            checkoutToast.classList.add('hidden');
-        }
-        function closeCart() {
-            cartBackdrop.classList.add('hidden');
-            cartDrawer.classList.add('translate-x-full');
-        }
-        document.getElementById('open-cart-btn').addEventListener('click', openCart);
-        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
-        cartBackdrop.addEventListener('click', closeCart);
+    function selectRegion(key) {
+      const r = regions[key];
+      if (!r) return;
+      document.getElementById('region-title').textContent = r.title;
+      document.getElementById('region-desc').textContent = r.desc;
+    }
 
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            const existing = cart.find(item => item.id === productId);
-            if (existing) existing.qty += 1;
-            else cart.push({ ...product, qty: 1 });
-            updateCartUI();
-            openCart();
-        }
-        function removeFromCart(productId) {
-            cart = cart.filter(item => item.id !== productId);
-            updateCartUI();
-        }
-        function updateCartUI() {
-            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
-            const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
-            cartBadge.textContent = totalQty;
-            cartBadge.classList.toggle('hidden', totalQty === 0);
+    let currentScale = 1;
+    function zoomMap(delta) {
+      currentScale = Math.min(1.4, Math.max(0.8, currentScale + delta));
+      document.getElementById('map-zoom-wrapper').style.transform = `scale(${currentScale})`;
+    }
 
-            if (cart.length === 0) {
-                cartItemsEl.innerHTML = `<div class="text-center text-charcoal/50 py-12 text-sm">購物車目前是空的</div>`;
-            } else {
-                cartItemsEl.innerHTML = cart.map(item => `
-                    <div class="flex items-center justify-between bg-white p-4 rounded-xl border border-forest/10">
-                        <div>
-                            <div class="font-serif text-sm font-bold text-forest-dark">${item.name}</div>
-                            <div class="text-xs text-charcoal/60 mt-0.5">NT$ ${item.price} × ${item.qty}</div>
-                        </div>
-                        <button onclick="removeFromCart('${item.id}')" class="text-xs text-red-600 hover:text-red-700 font-medium px-2 py-1">移除</button>
-                    </div>
-                `).join('');
-            }
-            cartTotalEl.textContent = `NT$ ${totalPrice.toLocaleString()}`;
-        }
-        updateCartUI();
+    let cart = [];
+    function addToCart(name, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) existing.qty += 1;
+      else cart.push({ name, price, qty: 1 });
+      renderCart();
+      toggleCart(true);
+    }
 
-        document.getElementById('checkout-btn').addEventListener('click', () => {
-            if (cart.length === 0) return;
-            checkoutToast.classList.remove('hidden');
-            setTimeout(() => { cart = []; updateCartUI(); }, 900);
-        });
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const badge = document.getElementById('cart-badge');
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      badge.textContent = totalQty;
+      totalEl.textContent = `NT$ ${totalPrice.toLocaleString()}`;
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-forest/60 text-center py-8">目前購物車是空的</p>';
+        return;
+      }
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="bg-white rounded-xl p-3 border border-forest/10 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-forest">${item.name}</p>
+            <p class="text-xs text-forest/65">NT$ ${item.price} × ${item.qty}</p>
+          </div>
+          <button onclick="cart.splice(${idx}, 1); renderCart();" class="text-xs text-red-600 hover:underline">移除</button>
+        </div>
+      `).join('');
+    }
 
-        // 5. 永續溯源批號查詢
-        document.getElementById('batch-search-btn').addEventListener('click', () => {
-            const val = document.getElementById('batch-input').value.trim() || 'MQ-2026-UL01';
-            document.getElementById('batch-result').innerHTML = `
-                <div class="font-bold text-sm text-forest">✓ 批號 ${val} 驗證通過｜原鄉友善採收</div>
-                <div>採收日期：2026 / 07 / 18 ｜ 海拔：680m（新北烏來 / 泰雅部落）</div>
-                <div>檢驗結果：SGS 農藥殘留未檢出、精油檸檬醛含量達標</div>
-            `;
-        });
+    function toggleCart(open) {
+      document.getElementById('cart-drawer').classList.toggle('hidden', !open);
+    }
 
-        // 6. 彈窗控制 (60 秒影片 & 會員登入)
-        const videoModal = document.getElementById('video-modal');
-        document.getElementById('open-video-btn').addEventListener('click', () => videoModal.classList.remove('hidden'));
-        document.getElementById('close-video-btn').addEventListener('click', () => videoModal.classList.add('hidden'));
-        videoModal.addEventListener('click', (e) => { if (e.target === videoModal) videoModal.classList.add('hidden'); });
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
 
-        const loginModal = document.getElementById('login-modal');
-        document.getElementById('open-login-btn').addEventListener('click', () => loginModal.classList.remove('hidden'));
-        document.getElementById('mobile-login-btn').addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-            loginModal.classList.remove('hidden');
-        });
-        document.getElementById('close-login-btn').addEventListener('click', () => loginModal.classList.add('hidden'));
-        loginModal.addEventListener('click', (e) => { if (e.target === loginModal) loginModal.classList.add('hidden'); });
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
 
-        document.getElementById('login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            document.getElementById('login-toast').classList.remove('hidden');
-            setTimeout(() => {
-                loginModal.classList.add('hidden');
-                document.getElementById('login-toast').classList.add('hidden');
-            }, 1200);
-        });
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
 
-        document.getElementById('open-line-btn').addEventListener('click', () => {
-            document.getElementById('open-login-btn').click();
-        });
-    </script>
+    function checkBatch() {
+      const val = document.getElementById('batch-input').value.trim().toUpperCase();
+      const box = document.getElementById('batch-result');
+      box.classList.remove('hidden');
+      if (val === 'MQ2025-01') {
+        box.innerHTML = `
+          <p class="text-gold font-bold mb-1">✔ 溯源驗證通過｜批次：MQ2025-01</p>
+          <p>採收產區：新北市烏來區・泰雅部落友善林地</p>
+          <p>農藥檢驗：SGS 410 項未檢出</p>
+          <p>部落回饋：已提撥 15% 作為原鄉山林復育基金</p>
+        `;
+      } else {
+        box.innerHTML = `<p class="text-gold">查無批次「${val || '空白'}」，請試著輸入 <code>MQ2025-01</code> 測試。</p>`;
+      }
+    }
+  </script>
 </body>
 </html>
