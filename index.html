@@ -365,25 +365,138 @@
     </div>
   </section>
 
-  <!-- 私房食譜指南 -->
+<!-- 私房食譜指南（升級版：數據配比＋風味條＋互動篩選＋彈窗步驟） -->
   <section id="recipes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <div class="text-center mb-10">
       <p class="text-gold-dark tracking-[0.2em] text-xs font-bold mb-1">04 / SECRET RECIPES</p>
       <h2 class="font-serif-tc text-3xl font-bold text-forest">私房食譜指南</h2>
+      <p class="text-sm text-forest/70 mt-2">掌握馬告黃金比例，從山林湯品到夏日調飲，在家重現原鄉風味</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-forest/10">
+
+    <!-- 馬告黃金比例速查條 -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+      <div class="bg-forest text-cream rounded-2xl p-4 flex items-center justify-between shadow-sm">
+        <div>
+          <p class="text-xs text-gold tracking-wider">燉湯・原豆</p>
+          <p class="font-bold text-lg mt-0.5">5～8 顆 / 公升</p>
+        </div>
+        <span class="text-2xl opacity-80">🍲</span>
+      </div>
+      <div class="bg-forest text-cream rounded-2xl p-4 flex items-center justify-between shadow-sm">
+        <div>
+          <p class="text-xs text-gold tracking-wider">炙燒・香草鹽</p>
+          <p class="font-bold text-lg mt-0.5">1 g / 100 g 肉</p>
+        </div>
+        <span class="text-2xl opacity-80">🔥</span>
+      </div>
+      <div class="bg-forest text-cream rounded-2xl p-4 flex items-center justify-between shadow-sm">
+        <div>
+          <p class="text-xs text-gold tracking-wider">特調・輕壓原豆</p>
+          <p class="font-bold text-lg mt-0.5">4～5 顆 / 杯</p>
+        </div>
+        <span class="text-2xl opacity-80">🥂</span>
+      </div>
+    </div>
+
+    <!-- 分類篩選按鈕 -->
+    <div class="flex flex-wrap justify-center gap-2 mb-8">
+      <button onclick="filterRecipes('all', this)" class="recipe-tab bg-forest text-cream text-sm font-medium px-5 py-2 rounded-full transition">全部食譜</button>
+      <button onclick="filterRecipes('soup', this)" class="recipe-tab bg-white text-forest border border-forest/15 hover:border-gold text-sm font-medium px-5 py-2 rounded-full transition">溫補湯品</button>
+      <button onclick="filterRecipes('grill', this)" class="recipe-tab bg-white text-forest border border-forest/15 hover:border-gold text-sm font-medium px-5 py-2 rounded-full transition">炙燒熱炒</button>
+      <button onclick="filterRecipes('drink', this)" class="recipe-tab bg-white text-forest border border-forest/15 hover:border-gold text-sm font-medium px-5 py-2 rounded-full transition">沁涼調飲</button>
+    </div>
+
+    <!-- 食譜卡片列表 -->
+    <div id="recipe-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- 食譜 1 -->
+      <article data-cat="soup" class="recipe-card bg-white rounded-3xl p-6 shadow-sm border border-forest/10 hover:shadow-xl hover:border-gold/50 transition flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold bg-sage/50 text-forest px-3 py-1 rounded-full">溫補湯品</span>
+          <span class="text-xs text-forest/60">⏱ 45 分鐘｜簡單</span>
+        </div>
         <h3 class="font-serif-tc text-xl font-bold text-forest">馬告原汁燉土雞湯</h3>
-        <p class="text-sm text-forest/75 mt-3 leading-relaxed">將土雞腿川燙後，加入拍碎的野生馬告原豆、老薑片與少許米酒，小火慢燉 40 分鐘，湯頭清甜回甘。</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-forest/10">
+        <p class="text-sm text-forest/70 mt-2 mb-5">拍碎野生馬告原豆與老薑慢燉，檸檬清香化解雞湯油膩，入口回甘。</p>
+
+        <!-- 風味強度條 -->
+        <div class="space-y-2.5 text-xs mb-6">
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-forest/70">柑橘檸檬香</span><span class="font-bold text-forest">85%</span></div>
+            <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden"><div class="h-full bg-gold rounded-full" style="width: 85%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-forest/70">溫潤辛麻度</span><span class="font-bold text-forest">45%</span></div>
+            <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden"><div class="h-full bg-forest rounded-full" style="width: 45%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-forest/70">木質草本韻</span><span class="font-bold text-forest">70%</span></div>
+            <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden"><div class="h-full bg-forest-light rounded-full" style="width: 70%"></div></div>
+          </div>
+        </div>
+
+        <button onclick="openRecipeModal('chicken')" class="mt-auto w-full border border-forest text-forest font-bold py-2.5 rounded-full hover:bg-forest hover:text-cream transition text-sm">
+          看完整食材與步驟 →
+        </button>
+      </article>
+
+      <!-- 食譜 2 -->
+      <article data-cat="grill" class="recipe-card bg-white rounded-3xl p-6 shadow-sm border border-forest/10 hover:shadow-xl hover:border-gold/50 transition flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold bg-gold/20 text-forest px-3 py-1 rounded-full">炙燒熱炒</span>
+          <span class="text-xs text-forest/60">⏱ 15 分鐘｜極簡</span>
+        </div>
         <h3 class="font-serif-tc text-xl font-bold text-forest">馬告葉香草鹽炙燒五花肉</h3>
-        <p class="text-sm text-forest/75 mt-3 leading-relaxed">豬五花薄切片乾煎至金黃焦脆，起鍋前均勻撒上馬告葉香草鹽，逼出柑橘與木質辛香，解膩開胃。</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-forest/10">
+        <p class="text-sm text-forest/70 mt-2 mb-5">乾煎至金黃焦脆後撒上馬告葉香草鹽，瞬間逼出山林辛香，配飯下酒一絕。</p>
+
+        <!-- 風味強度條 -->
+        <div class="space-y-2.5 text-xs mb-6">
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-forest/70">柑橘檸檬香</span><span class="font-bold text-forest">65%</span></div>
+            <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden"><div class="h-full bg-gold rounded-full" style="width: 65%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-forest/70">溫潤辛麻度</span><span class="font-bold text-forest">75%</span></div>
+            <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden"><div class="h-full bg-forest rounded-full" style="width: 75%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-forest/70">木質草本韻</span><span class="font-bold text-forest">90%</span></div>
+            <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden"><div class="h-full bg-forest-light rounded-full" style="width: 90%"></div></div>
+          </div>
+        </div>
+
+        <button onclick="openRecipeModal('pork')" class="mt-auto w-full border border-forest text-forest font-bold py-2.5 rounded-full hover:bg-forest hover:text-cream transition text-sm">
+          看完整食材與步驟 →
+        </button>
+      </article>
+
+      <!-- 食譜 3 -->
+      <article data-cat="drink" class="recipe-card bg-white rounded-3xl p-6 shadow-sm border border-forest/10 hover:shadow-xl hover:border-gold/50 transition flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold bg-sage/50 text-forest px-3 py-1 rounded-full">沁涼調飲</span>
+          <span class="text-xs text-forest/60">⏱ 5 分鐘｜免開火</span>
+        </div>
         <h3 class="font-serif-tc text-xl font-bold text-forest">馬告蜂蜜檸檬氣泡飲</h3>
-        <p class="text-sm text-forest/75 mt-3 leading-relaxed">取 5 顆馬告輕壓出香氣，搭配百花蜜、新鮮檸檬汁與氣泡水，炎夏午後立刻喚醒神清氣爽。</p>
-      </div>
+        <p class="text-sm text-forest/70 mt-2 mb-5">輕壓原豆釋放柑橘精油，融合百花蜜與氣泡水，炎夏午後立刻神清氣爽。</p>
+
+        <!-- 風味強度條 -->
+        <div class="space-y-2.5 text-xs mb-6">
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-forest/70">柑橘檸檬香</span><span class="font-bold text-forest">95%</span></div>
+            <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden"><div class="h-full bg-gold rounded-full" style="width: 95%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-forest/70">溫潤辛麻度</span><span class="font-bold text-forest">25%</span></div>
+            <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden"><div class="h-full bg-forest rounded-full" style="width: 25%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1"><span class="text-forest/70">木質草本韻</span><span class="font-bold text-forest">55%</span></div>
+            <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden"><div class="h-full bg-forest-light rounded-full" style="width: 55%"></div></div>
+          </div>
+        </div>
+
+        <button onclick="openRecipeModal('drink')" class="mt-auto w-full border border-forest text-forest font-bold py-2.5 rounded-full hover:bg-forest hover:text-cream transition text-sm">
+          看完整食材與步驟 →
+        </button>
+      </article>
     </div>
   </section>
 
