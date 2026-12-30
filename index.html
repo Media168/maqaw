@@ -365,7 +365,7 @@
     </div>
   </section>
 
-<!-- 私房食譜指南（升級版：數據配比＋風味條＋互動篩選＋彈窗步驟） -->
+  <!-- 私房食譜指南（升級版：數據配比＋風味條＋互動篩選＋彈窗步驟） -->
   <section id="recipes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <div class="text-center mb-10">
       <p class="text-gold-dark tracking-[0.2em] text-xs font-bold mb-1">04 / SECRET RECIPES</p>
@@ -500,7 +500,7 @@
     </div>
   </section>
 
-<!-- 永續溯源履歷（升級版：影響力數據＋4步驟履歷＋一鍵快查） -->
+  <!-- 永續溯源履歷（升級版：影響力數據＋4步驟履歷＋一鍵快查） -->
   <section id="sustainability" class="bg-forest text-cream py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10">
@@ -566,7 +566,7 @@
     </div>
   </section>
 
- <!-- LINE 點數商城（升級版：3 欄兌換好禮預覽） -->
+  <!-- LINE 點數商城（升級版：3 欄兌換好禮預覽） -->
   <section id="line-points" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <div class="text-center mb-10">
       <p class="text-gold-dark tracking-[0.2em] text-xs font-bold mb-1">06 / LINE POINTS REWARDS</p>
@@ -626,6 +626,35 @@
         <button onclick="alert('訂單詢問已送出，感謝您支持小椒主 MAQAW！');" class="w-full bg-forest text-cream font-bold py-3 rounded-full hover:bg-gold hover:text-forest-dark transition">
           送出訂購詢問
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 食譜詳細步驟彈窗 -->
+  <div id="recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onclick="if(event.target===this) closeModal('recipe-modal')">
+    <div class="bg-cream rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gold/40">
+      <div class="p-5 bg-forest text-cream flex items-center justify-between">
+        <div>
+          <p id="rm-tag" class="text-xs text-gold tracking-wider font-bold"></p>
+          <h3 id="rm-title" class="font-serif-tc text-xl font-bold mt-0.5"></h3>
+        </div>
+        <button onclick="closeModal('recipe-modal')" class="text-cream/80 hover:text-gold text-xl">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-forest">
+        <div>
+          <p class="font-bold text-forest mb-1.5">準備食材</p>
+          <ul id="rm-ingredients" class="list-disc list-inside space-y-1 text-forest/80"></ul>
+        </div>
+        <div>
+          <p class="font-bold text-forest mb-1.5">料理步驟</p>
+          <ol id="rm-steps" class="list-decimal list-inside space-y-1.5 text-forest/80 leading-relaxed"></ol>
+        </div>
+        <div class="pt-4 border-t border-forest/10 flex items-center justify-between gap-3">
+          <span id="rm-product-note" class="text-xs text-forest/70"></span>
+          <button id="rm-buy-btn" class="shrink-0 bg-gold text-forest-dark font-bold px-5 py-2.5 rounded-full hover:bg-gold-light transition text-xs">
+            加入所需商品
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -700,6 +729,33 @@
         product: '研磨馬告原豆瓶（公仔蓋）',
         test: 'SGS 410 項農藥殘留未檢出',
         fund: '已提撥 15% 作為原生種苗保種基金'
+      }
+    };
+
+    const recipeDetails = {
+      chicken: {
+        tag: '溫補湯品｜4 人份',
+        title: '馬告原汁燉土雞湯',
+        ingredients: ['土雞腿肉 600g', '特選台灣馬告原豆 12 顆（拍碎）', '老薑 5 片', '米酒 2 大匙', '清水 1500ml、鹽適量'],
+        steps: ['雞腿肉川燙去血水後撈起洗淨。', '鍋中放入雞肉、老薑片與清水，大火煮滾後轉小火慢燉 30 分鐘。', '加入拍碎的馬告原豆與米酒，再燉 10 分鐘，起鍋前加鹽調味即可。'],
+        productName: '特選台灣馬告原豆（整顆 45g）',
+        productPrice: 380
+      },
+      pork: {
+        tag: '炙燒熱炒｜2 人份',
+        title: '馬告葉香草鹽炙燒五花肉',
+        ingredients: ['帶皮豬五花 300g', '馬告葉香草鹽 3g', '蒜片 數瓣', '新鮮檸檬角 1 顆'],
+        steps: ['豬五花切約 0.5cm 薄片，平底鍋不放油，中火將兩面煎至金黃微焦。', '逼出多餘豬油後，下蒜片略微煸香。', '起鍋前均勻撒上馬告葉香草鹽拌勻，搭配檸檬角食用更解膩。'],
+        productName: '馬告葉香草鹽（65g）',
+        productPrice: 420
+      },
+      drink: {
+        tag: '沁涼調飲｜1 杯',
+        title: '馬告蜂蜜檸檬氣泡飲',
+        ingredients: ['特選台灣馬告原豆 5 顆（輕壓裂開）', '百花蜜 20ml', '新鮮檸檬汁 15ml', '冰氣泡水 200ml', '冰塊適量'],
+        steps: ['將馬告原豆放入杯底，用吧匙或刀背輕壓出檸檬精油香氣。', '倒入百花蜜與新鮮檸檬汁攪拌均勻。', '補滿冰塊後緩緩倒入冰氣泡水即可享用。'],
+        productName: '特選台灣馬告原豆（整顆 45g）',
+        productPrice: 380
       }
     };
 
@@ -781,6 +837,38 @@
       const v = document.getElementById('story-video');
       if (v) v.pause();
       closeModal('video-modal');
+    }
+
+    function filterRecipes(cat, btn) {
+      document.querySelectorAll('.recipe-tab').forEach(b => {
+        b.classList.remove('bg-forest', 'text-cream');
+        b.classList.add('bg-white', 'text-forest', 'border', 'border-forest/15');
+      });
+      btn.classList.add('bg-forest', 'text-cream');
+      btn.classList.remove('bg-white', 'text-forest', 'border', 'border-forest/15');
+      document.querySelectorAll('.recipe-card').forEach(card => {
+        card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
+      });
+    }
+
+    function openRecipeModal(key) {
+      const r = recipeDetails[key];
+      if (!r) return;
+      document.getElementById('rm-tag').textContent = r.tag;
+      document.getElementById('rm-title').textContent = r.title;
+      document.getElementById('rm-ingredients').innerHTML = r.ingredients.map(i => `<li>${i}</li>`).join('');
+      document.getElementById('rm-steps').innerHTML = r.steps.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('rm-product-note').textContent = `推薦搭配：${r.productName}`;
+      document.getElementById('rm-buy-btn').onclick = () => {
+        closeModal('recipe-modal');
+        addToCart(r.productName, r.productPrice);
+      };
+      openModal('recipe-modal');
+    }
+
+    function quickBatch(code) {
+      document.getElementById('batch-input').value = code;
+      checkBatch();
     }
 
     function checkBatch() {
