@@ -180,24 +180,41 @@
           <button onclick="selectRegion('bunun')" class="pin-pulse absolute top-[62%] left-[57%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gold border-2 border-white hover:scale-125 transition z-20" title="南島暖陽・布農部落"></button>
         </div>
 
-        <!-- 桌面版浮動資訊卡（已拉開間距，不擋中央山脈） -->
-        <button onclick="selectRegion('atayal')" class="hidden md:block text-left absolute top-6 left-2 lg:left-4 w-52 bg-forest/95 text-cream rounded-2xl p-4 shadow-xl border border-gold/40 hover:border-gold transition z-30">
-          <p class="font-bold text-gold text-sm">北境雲霧・泰雅部落</p>
-          <p class="text-xs text-cream/80 mt-1">（馬告原豆）</p>
-          <p class="text-xs text-cream/75 mt-2">香氣分析：檸檬、香茅、薑香</p>
-        </button>
+<!-- 地圖與三張緊貼地圖兩側的卡片容器 -->
+      <div class="relative flex-1 flex items-center justify-center min-h-[480px] my-2">
+        <div id="map-zoom-wrapper" class="relative w-full max-w-[340px] sm:max-w-[380px] aspect-[3/4] transition-transform duration-300 ease-out">
+          <img
+            src="./taiwan-relief.png"
+            alt="台灣立體浮雕地形圖"
+            class="w-full h-full object-contain drop-shadow-2xl select-none"
+          />
 
-        <button onclick="selectRegion('taroko')" class="hidden md:block text-left absolute top-[30%] right-2 lg:right-4 w-52 bg-forest/95 text-cream rounded-2xl p-4 shadow-xl border border-gold/40 hover:border-gold transition z-30">
-          <p class="font-bold text-gold text-sm">縱谷海風・太魯閣</p>
-          <p class="text-xs text-cream/80 mt-1">（馬告葉）</p>
-          <p class="text-xs text-cream/75 mt-2">香氣分析：柑橘、香茅、木質微辛</p>
-        </button>
+          <!-- 座標點：泰雅（北） -->
+          <button onclick="selectRegion('atayal')" class="pin-pulse absolute top-[21%] left-[63%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gold border-2 border-white hover:scale-125 transition z-20" title="北境雲霧・泰雅部落"></button>
+          <!-- 座標點：太魯閣（東） -->
+          <button onclick="selectRegion('taroko')" class="pin-pulse absolute top-[39%] left-[72%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gold border-2 border-white hover:scale-125 transition z-20" title="縱谷海風・太魯閣"></button>
+          <!-- 座標點：布農（南） -->
+          <button onclick="selectRegion('bunun')" class="pin-pulse absolute top-[62%] left-[57%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gold border-2 border-white hover:scale-125 transition z-20" title="南島暖陽・布農部落"></button>
 
-        <button onclick="selectRegion('bunun')" class="hidden md:block text-left absolute bottom-20 right-2 lg:right-4 w-52 bg-forest/95 text-cream rounded-2xl p-4 shadow-xl border border-gold/40 hover:border-gold transition z-30">
-          <p class="font-bold text-gold text-sm">南島暖陽・布農部落</p>
-          <p class="text-xs text-cream/80 mt-1">（馬告根／莖）</p>
-          <p class="text-xs text-cream/75 mt-2">香氣分析：檸檬、溫潤薑香、大地木質</p>
-        </button>
+          <!-- 桌面版浮動資訊卡（已改為緊貼台灣地圖左右兩側，不隨螢幕拉遠） -->
+          <button onclick="selectRegion('atayal')" class="hidden md:block text-left absolute top-[12%] -left-44 lg:-left-48 w-48 bg-forest/95 text-cream rounded-2xl p-3.5 shadow-xl border border-gold/40 hover:border-gold transition z-30">
+            <p class="font-bold text-gold text-sm">北境雲霧・泰雅部落</p>
+            <p class="text-xs text-cream/80 mt-0.5">（馬告原豆）</p>
+            <p class="text-xs text-cream/75 mt-1.5">香氣分析：檸檬、香茅、薑香</p>
+          </button>
+
+          <button onclick="selectRegion('taroko')" class="hidden md:block text-left absolute top-[32%] -right-44 lg:-right-48 w-48 bg-forest/95 text-cream rounded-2xl p-3.5 shadow-xl border border-gold/40 hover:border-gold transition z-30">
+            <p class="font-bold text-gold text-sm">縱谷海風・太魯閣</p>
+            <p class="text-xs text-cream/80 mt-0.5">（馬告葉）</p>
+            <p class="text-xs text-cream/75 mt-1.5">香氣分析：柑橘、香茅、木質微辛</p>
+          </button>
+
+          <button onclick="selectRegion('bunun')" class="hidden md:block text-left absolute top-[60%] -right-44 lg:-right-48 w-48 bg-forest/95 text-cream rounded-2xl p-3.5 shadow-xl border border-gold/40 hover:border-gold transition z-30">
+            <p class="font-bold text-gold text-sm">南島暖陽・布農部落</p>
+            <p class="text-xs text-cream/80 mt-0.5">（馬告根／莖）</p>
+            <p class="text-xs text-cream/75 mt-1.5">香氣分析：檸檬、溫潤薑香、大地木質</p>
+          </button>
+        </div>
       </div>
 
       <!-- 底部即時預覽卡 -->
