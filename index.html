@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>小椒主 MAQAW｜台灣原生山胡椒生活品牌官方網站</title>
   <meta name="description" content="會旅行的種子・原鄉風土盛宴。小椒主 MAQAW 官方網站，探索台灣互動風味地圖、全球線上直營、私房食譜指南、永續溯源履歷與會員點數商城。" />
+  
+  <!-- 網站小圖示 Favicon -->
+  <link rel="icon" type="image/png" href="./Logo_去背_2.png" />
+
+  <!-- Open Graph 社群分享預覽（LINE / Facebook） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="小椒主 MAQAW｜台灣原生山胡椒生活品牌官方網站" />
+  <meta property="og:description" content="會旅行的種子・原鄉風土盛宴。探索台灣互動風味地圖、全球線上直營、私房食譜指南與永續溯源履歷。" />
+  <meta property="og:url" content="https://media168.github.io/maqaw/" />
+  <meta property="og:image" content="https://media168.github.io/maqaw/hero-forest.jpeg" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -62,7 +73,8 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-gold/30 selection:text-forest-dark">
+<!-- 小椒主 MAQAW｜Designed by Cosmostar / Goldfocus.net -->
+<body class="antialiased select-none selection:bg-gold/30 selection:text-forest-dark" oncontextmenu="return false;">
 
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-50 bg-forest/95 backdrop-blur-md border-b-2 border-gold shadow-lg">
@@ -169,7 +181,7 @@
           <img
             src="./taiwan-relief.png"
             alt="台灣立體浮雕地形圖"
-            class="w-full h-full object-contain drop-shadow-2xl select-none"
+            class="w-full h-full object-contain drop-shadow-2xl select-none pointer-events-none"
           />
 
           <!-- 座標點：泰雅（北） -->
@@ -179,7 +191,7 @@
           <!-- 座標點：布農（南） -->
           <button onclick="selectRegion('bunun')" class="pin-pulse absolute top-[62%] left-[57%] -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-gold border-2 border-white hover:scale-125 transition z-20" title="南島暖陽・布農部落"></button>
 
-          <!-- 桌面版浮動資訊卡（緊貼台灣地圖左右兩側，不隨螢幕拉遠） -->
+          <!-- 桌面版浮動資訊卡（緊貼台灣地圖左右兩側） -->
           <button onclick="selectRegion('atayal')" class="hidden md:block text-left absolute top-[12%] -left-44 lg:-left-48 w-48 bg-forest/95 text-cream rounded-2xl p-3.5 shadow-xl border border-gold/40 hover:border-gold transition z-30">
             <p class="font-bold text-gold text-sm">北境雲霧・泰雅部落</p>
             <p class="text-xs text-cream/80 mt-0.5">（馬告原豆）</p>
@@ -244,7 +256,7 @@
     </div>
   </section>
 
-  <!-- 品牌故事（內嵌 10 秒形象短片） -->
+  <!-- 品牌故事（內嵌 60 秒品牌影片） -->
   <section id="story" class="bg-forest text-cream py-16">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
       <p class="text-gold tracking-[0.25em] text-xs font-medium mb-2">BRAND STORY</p>
@@ -253,23 +265,17 @@
         「MAQAW」是台灣山林裡最富層次的原生香料，融合檸檬、香茅與溫潤薑香。小椒主與原鄉部落攜手合作，從友善採收、日曬處理到全植萃生活應用，把台灣中央山脈的呼吸封存進每一瓶風味與香氛之中。
       </p>
 
-      <!-- 10 秒自動循環形象短片 -->
-      <div class="max-w-3xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-gold/40 bg-forest-dark">
+      <!-- 60 秒品牌故事影片（直接內嵌播放） -->
+      <div class="max-w-3xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-gold/40 bg-black">
         <video
-          src="./10S_MV_720P_3M.mp4"
+          src="./60S_MV_720P_3M.mp4"
           class="w-full h-auto block"
-          autoplay
-          muted
-          loop
+          controls
           playsinline
+          preload="metadata"
         >
           您的瀏覽器不支援影片播放。
         </video>
-      </div>
-      <div class="mt-6">
-        <button onclick="openVideoModal()" class="inline-flex items-center gap-2 bg-gold text-forest-dark font-bold px-6 py-2.5 rounded-full hover:bg-gold-light transition text-sm shadow">
-          ▶ 播放完整 60 秒品牌故事（含聲音）
-        </button>
       </div>
     </div>
   </section>
@@ -381,14 +387,19 @@
     </div>
   </section>
 
-  <!-- 永續溯源履歷 -->
+  <!-- 永續溯源履歷（支援 3 組部落批次查詢） -->
   <section id="sustainability" class="bg-forest text-cream py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
       <p class="text-gold tracking-[0.2em] text-xs font-bold mb-1">05 / TRACEABILITY</p>
       <h2 class="font-serif-tc text-3xl font-bold mb-4">永續溯源履歷</h2>
-      <p class="text-cream/80 text-sm mb-6">輸入包裝上的批次編號（範例：<code class="text-gold font-mono">MQ2025-01</code>），即可查詢採收部落與檢驗資訊。</p>
+      <p class="text-cream/80 text-sm mb-6">
+        輸入包裝上的批次編號（範例：
+        <code class="text-gold font-mono">MQ2025-01</code>、
+        <code class="text-gold font-mono">MQ2025-02</code>、
+        <code class="text-gold font-mono">MQ2025-03</code>），即可查詢採收部落與檢驗資訊。
+      </p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
-        <input id="batch-input" type="text" placeholder="請輸入批次編號，例如 MQ2025-01" class="flex-1 px-4 py-3 rounded-full text-forest bg-cream focus:outline-none focus:ring-2 focus:ring-gold" />
+        <input id="batch-input" type="text" placeholder="請輸入批次編號，例如 MQ2025-01" class="flex-1 px-4 py-3 rounded-full text-forest bg-cream focus:outline-none focus:ring-2 focus:ring-gold select-text" />
         <button onclick="checkBatch()" class="bg-gold text-forest-dark font-bold px-6 py-3 rounded-full hover:bg-gold-light transition">查詢溯源</button>
       </div>
       <div id="batch-result" class="hidden mt-6 bg-forest-dark/90 border border-gold/40 rounded-2xl p-5 text-left text-sm max-w-lg mx-auto"></div>
@@ -436,7 +447,7 @@
     </div>
   </div>
 
-  <!-- 60 秒品牌故事影片彈窗（接上 60S_MV_720P_3M.mp4） -->
+  <!-- 60 秒品牌故事影片彈窗 -->
   <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80" onclick="if(event.target===this) closeVideoModal()">
     <div class="bg-forest-dark border border-gold/40 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl">
       <div class="p-4 flex items-center justify-between border-b border-cream/10">
@@ -464,8 +475,8 @@
         <h3 class="font-serif-tc font-bold text-xl text-forest">會員登入</h3>
         <button onclick="closeModal('login-modal')" class="text-forest/60 hover:text-forest text-xl">✕</button>
       </div>
-      <input type="email" placeholder="電子郵件" class="w-full mb-3 px-4 py-2.5 rounded-xl border border-forest/20 bg-white focus:outline-none focus:ring-2 focus:ring-gold" />
-      <input type="password" placeholder="密碼" class="w-full mb-4 px-4 py-2.5 rounded-xl border border-forest/20 bg-white focus:outline-none focus:ring-2 focus:ring-gold" />
+      <input type="email" placeholder="電子郵件" class="w-full mb-3 px-4 py-2.5 rounded-xl border border-forest/20 bg-white focus:outline-none focus:ring-2 focus:ring-gold select-text" />
+      <input type="password" placeholder="密碼" class="w-full mb-4 px-4 py-2.5 rounded-xl border border-forest/20 bg-white focus:outline-none focus:ring-2 focus:ring-gold select-text" />
       <button onclick="alert('示範模式：會員登入功能已就緒'); closeModal('login-modal');" class="w-full bg-forest text-cream font-bold py-2.5 rounded-full hover:bg-gold hover:text-forest-dark transition">
         登入
       </button>
@@ -485,6 +496,27 @@
       bunun: {
         title: '[南島暖陽] 布農馬告根／莖',
         desc: '香氣分析：檸檬、溫潤薑香、大地木質｜產地：南投・台東／布農部落'
+      }
+    };
+
+    const batches = {
+      'MQ2025-01': {
+        origin: '新北市烏來區・泰雅部落友善林地',
+        product: '特選台灣馬告原豆（整顆）',
+        test: 'SGS 410 項農藥殘留未檢出',
+        fund: '已提撥 15% 作為原鄉山林復育基金'
+      },
+      'MQ2025-02': {
+        origin: '花蓮縣秀林鄉・太魯閣部落山區',
+        product: '馬告葉香草鹽',
+        test: 'SGS 410 項農藥殘留未檢出',
+        fund: '已提撥 15% 作為部落青年文化傳承基金'
+      },
+      'MQ2025-03': {
+        origin: '南投縣信義鄉・布農部落合作農園',
+        product: '研磨馬告原豆瓶（公仔蓋）',
+        test: 'SGS 410 項農藥殘留未檢出',
+        fund: '已提撥 15% 作為原生種苗保種基金'
       }
     };
 
@@ -572,15 +604,17 @@
       const val = document.getElementById('batch-input').value.trim().toUpperCase();
       const box = document.getElementById('batch-result');
       box.classList.remove('hidden');
-      if (val === 'MQ2025-01') {
+      const data = batches[val];
+      if (data) {
         box.innerHTML = `
-          <p class="text-gold font-bold mb-1">✔ 溯源驗證通過｜批次：MQ2025-01</p>
-          <p>採收產區：新北市烏來區・泰雅部落友善林地</p>
-          <p>農藥檢驗：SGS 410 項未檢出</p>
-          <p>部落回饋：已提撥 15% 作為原鄉山林復育基金</p>
+          <p class="text-gold font-bold mb-1">✔ 溯源驗證通過｜批次：${val}</p>
+          <p>對應產品：${data.product}</p>
+          <p>採收產區：${data.origin}</p>
+          <p>農藥檢驗：${data.test}</p>
+          <p>部落回饋：${data.fund}</p>
         `;
       } else {
-        box.innerHTML = `<p class="text-gold">查無批次「${val || '空白'}」，請試著輸入 <code>MQ2025-01</code> 測試。</p>`;
+        box.innerHTML = `<p class="text-gold">查無批次「${val || '空白'}」，請試著輸入 <code>MQ2025-01</code>、<code>MQ2025-02</code> 或 <code>MQ2025-03</code> 測試。</p>`;
       }
     }
   </script>
