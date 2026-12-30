@@ -500,33 +500,103 @@
     </div>
   </section>
 
-  <!-- 永續溯源履歷（支援 3 組部落批次查詢） -->
+<!-- 永續溯源履歷（升級版：影響力數據＋4步驟履歷＋一鍵快查） -->
   <section id="sustainability" class="bg-forest text-cream py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-      <p class="text-gold tracking-[0.2em] text-xs font-bold mb-1">05 / TRACEABILITY</p>
-      <h2 class="font-serif-tc text-3xl font-bold mb-4">永續溯源履歷</h2>
-      <p class="text-cream/80 text-sm mb-6">
-        輸入包裝上的批次編號（範例：
-        <code class="text-gold font-mono">MQ2025-01</code>、
-        <code class="text-gold font-mono">MQ2025-02</code>、
-        <code class="text-gold font-mono">MQ2025-03</code>），即可查詢採收部落與檢驗資訊。
-      </p>
-      <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
-        <input id="batch-input" type="text" placeholder="請輸入批次編號，例如 MQ2025-01" class="flex-1 px-4 py-3 rounded-full text-forest bg-cream focus:outline-none focus:ring-2 focus:ring-gold select-text" />
-        <button onclick="checkBatch()" class="bg-gold text-forest-dark font-bold px-6 py-3 rounded-full hover:bg-gold-light transition">查詢溯源</button>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="text-gold tracking-[0.2em] text-xs font-bold mb-1">05 / TRACEABILITY & SUSTAINABILITY</p>
+        <h2 class="font-serif-tc text-3xl font-bold">永續溯源履歷</h2>
+        <p class="text-cream/80 text-sm mt-2 max-w-2xl mx-auto">每一瓶小椒主都有自己的山林身分證，透明公開採收部落、檢驗結果與回饋比例</p>
       </div>
-      <div id="batch-result" class="hidden mt-6 bg-forest-dark/90 border border-gold/40 rounded-2xl p-5 text-left text-sm max-w-lg mx-auto"></div>
+
+      <!-- 3 大影響力數據 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 text-center">
+        <div class="bg-forest-dark/70 border border-gold/30 rounded-2xl p-6">
+          <p class="text-3xl font-serif-tc font-bold text-gold">12+</p>
+          <p class="text-xs text-cream/80 mt-1">合作原鄉友善林地與部落小農</p>
+        </div>
+        <div class="bg-forest-dark/70 border border-gold/30 rounded-2xl p-6">
+          <p class="text-3xl font-serif-tc font-bold text-gold">410 項</p>
+          <p class="text-xs text-cream/80 mt-1">SGS 農藥殘留檢驗合格標準</p>
+        </div>
+        <div class="bg-forest-dark/70 border border-gold/30 rounded-2xl p-6">
+          <p class="text-3xl font-serif-tc font-bold text-gold">15%</p>
+          <p class="text-xs text-cream/80 mt-1">營業額提撥原鄉山林復育與保種</p>
+        </div>
+      </div>
+
+      <!-- 從產地到餐桌 4 步驟 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        <div class="bg-white/5 border border-cream/10 rounded-2xl p-4">
+          <span class="text-gold font-bold text-xs">STEP 01</span>
+          <h3 class="font-bold text-base mt-1">友善野採</h3>
+          <p class="text-xs text-cream/70 mt-1.5 leading-relaxed">遵循部落季節規範，保留母樹與未熟果實，維持森林生態循環。</p>
+        </div>
+        <div class="bg-white/5 border border-cream/10 rounded-2xl p-4">
+          <span class="text-gold font-bold text-xs">STEP 02</span>
+          <h3 class="font-bold text-base mt-1">自然日曬</h3>
+          <p class="text-xs text-cream/70 mt-1.5 leading-relaxed">於高山通風場域緩慢日曬，完整鎖住檸檬與香茅柑橘精油。</p>
+        </div>
+        <div class="bg-white/5 border border-cream/10 rounded-2xl p-4">
+          <span class="text-gold font-bold text-xs">STEP 03</span>
+          <h3 class="font-bold text-base mt-1">人工篩選</h3>
+          <p class="text-xs text-cream/70 mt-1.5 leading-relaxed">逐批剔除雜質與空殼，並留樣送交第三方檢驗單位把關。</p>
+        </div>
+        <div class="bg-white/5 border border-cream/10 rounded-2xl p-4">
+          <span class="text-gold font-bold text-xs">STEP 04</span>
+          <h3 class="font-bold text-base mt-1">低溫封存</h3>
+          <p class="text-xs text-cream/70 mt-1.5 leading-relaxed">賦予專屬批次編號後封瓶，將最新鮮的山林香氣直送餐桌。</p>
+        </div>
+      </div>
+
+      <!-- 批次查詢區（附一鍵帶入按鈕） -->
+      <div class="bg-forest-dark/80 border border-gold/40 rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto text-center">
+        <p class="text-cream/90 text-sm font-medium mb-3">輸入或點選範例批次編號，立即驗證產品履歷：</p>
+        <div class="flex flex-wrap justify-center gap-2 mb-5">
+          <button onclick="quickBatch('MQ2025-01')" class="text-xs font-mono bg-gold/15 border border-gold/40 text-gold px-3 py-1.5 rounded-full hover:bg-gold hover:text-forest-dark transition">MQ2025-01（泰雅）</button>
+          <button onclick="quickBatch('MQ2025-02')" class="text-xs font-mono bg-gold/15 border border-gold/40 text-gold px-3 py-1.5 rounded-full hover:bg-gold hover:text-forest-dark transition">MQ2025-02（太魯閣）</button>
+          <button onclick="quickBatch('MQ2025-03')" class="text-xs font-mono bg-gold/15 border border-gold/40 text-gold px-3 py-1.5 rounded-full hover:bg-gold hover:text-forest-dark transition">MQ2025-03（布農）</button>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+          <input id="batch-input" type="text" placeholder="請輸入批次編號，例如 MQ2025-01" class="flex-1 px-4 py-3 rounded-full text-forest bg-cream focus:outline-none focus:ring-2 focus:ring-gold select-text" />
+          <button onclick="checkBatch()" class="bg-gold text-forest-dark font-bold px-6 py-3 rounded-full hover:bg-gold-light transition">查詢溯源</button>
+        </div>
+        <div id="batch-result" class="hidden mt-6 bg-forest border border-gold/40 rounded-2xl p-5 text-left text-sm space-y-1.5"></div>
+      </div>
     </div>
   </section>
 
-  <!-- LINE 點數商城 -->
-  <section id="line-points" class="max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center">
-    <p class="text-gold-dark tracking-[0.2em] text-xs font-bold mb-1">06 / LINE POINTS</p>
-    <h2 class="font-serif-tc text-3xl font-bold text-forest mb-3">LINE 點數商城</h2>
-    <p class="text-forest/75 text-sm sm:text-base max-w-2xl mx-auto mb-6">綁定小椒主官方 LINE 帳號，消費累積點數即可兌換限量馬告香氛試用組與部落體驗券。</p>
-    <button onclick="openModal('login-modal')" class="bg-[#06C755] text-white font-bold px-8 py-3 rounded-full shadow hover:opacity-90 transition">
-      綁定會員・領取迎賓點數
-    </button>
+ <!-- LINE 點數商城（升級版：3 欄兌換好禮預覽） -->
+  <section id="line-points" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-10">
+      <p class="text-gold-dark tracking-[0.2em] text-xs font-bold mb-1">06 / LINE POINTS REWARDS</p>
+      <h2 class="font-serif-tc text-3xl font-bold text-forest">LINE 點數商城</h2>
+      <p class="text-forest/75 text-sm sm:text-base max-w-2xl mx-auto mt-2">消費每 NT$ 100 累積 1 點，綁定小椒主官方 LINE 帳號即可隨時兌換限量植萃好禮</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-forest/10 text-center flex flex-col">
+        <span class="inline-block mx-auto text-xs font-bold bg-sage/50 text-forest px-3 py-1 rounded-full mb-3">50 點兌換</span>
+        <h3 class="font-serif-tc text-xl font-bold text-forest">全球直營免運券</h3>
+        <p class="text-sm text-forest/70 mt-2 flex-1">不限金額折抵台灣本島宅配運費乙次，新會員綁定即贈迎賓 10 點。</p>
+      </div>
+      <div class="bg-white rounded-3xl p-6 shadow-sm border-2 border-gold/60 text-center flex flex-col relative shadow-md">
+        <span class="inline-block mx-auto text-xs font-bold bg-gold/25 text-forest px-3 py-1 rounded-full mb-3">150 點兌換・人氣</span>
+        <h3 class="font-serif-tc text-xl font-bold text-forest">馬告純露隨身噴霧 30ml</h3>
+        <p class="text-sm text-forest/70 mt-2 flex-1">高海拔山林蒸餾純露，登山露營隨手一噴，清新舒緩又防蚊。</p>
+      </div>
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-forest/10 text-center flex flex-col">
+        <span class="inline-block mx-auto text-xs font-bold bg-sage/50 text-forest px-3 py-1 rounded-full mb-3">300 點兌換</span>
+        <h3 class="font-serif-tc text-xl font-bold text-forest">原鄉部落風味體驗券</h3>
+        <p class="text-sm text-forest/70 mt-2 flex-1">可折抵泰雅／太魯閣／布農合作部落的手作調味體驗與餐桌導覽。</p>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <button onclick="openModal('login-modal')" class="bg-[#06C755] text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:opacity-90 transition">
+        綁定會員・領取迎賓點數
+      </button>
+    </div>
   </section>
 
   <!-- 頁尾 -->
