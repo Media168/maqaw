@@ -212,15 +212,15 @@
         </div>
       </div>
 
-      <!-- 底部即時預覽卡 -->
+      <!-- 底部即時預覽卡（已改為開啟對應產區探索彈窗） -->
       <div class="relative z-20 bg-white/95 backdrop-blur rounded-2xl p-4 shadow-lg border border-forest/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
           <p id="region-title" class="font-bold text-forest text-base">[北境雲霧] 野生馬告原豆</p>
           <p id="region-desc" class="text-sm text-forest/75 mt-0.5">香氣分析：檸檬、香茅、薑香｜產地：烏來／泰雅部落</p>
         </div>
-        <a href="#shop" class="shrink-0 bg-forest text-cream text-sm font-medium px-5 py-2.5 rounded-full hover:bg-gold hover:text-forest-dark transition">
+        <button onclick="openRegionModal(currentRegionKey)" class="shrink-0 bg-forest text-cream text-sm font-medium px-5 py-2.5 rounded-full hover:bg-gold hover:text-forest-dark transition">
           立即探索
-        </a>
+        </button>
       </div>
     </div>
   </section>
@@ -607,6 +607,47 @@
     </div>
   </footer>
 
+  <!-- 產區風土探索彈窗 -->
+  <div id="region-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onclick="if(event.target===this) closeModal('region-modal')">
+    <div class="bg-cream rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-gold/40">
+      <div class="p-5 bg-forest text-cream flex items-center justify-between">
+        <div>
+          <p id="regm-badge" class="text-xs text-gold tracking-wider font-bold"></p>
+          <h3 id="regm-title" class="font-serif-tc text-xl sm:text-2xl font-bold mt-0.5"></h3>
+        </div>
+        <button onclick="closeModal('region-modal')" class="text-cream/80 hover:text-gold text-xl">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-forest">
+        <div class="grid grid-cols-2 gap-3 bg-white rounded-2xl p-4 border border-forest/10">
+          <div>
+            <p class="text-[11px] text-forest/60">產區海拔與氣候</p>
+            <p id="regm-altitude" class="font-bold text-forest mt-0.5"></p>
+          </div>
+          <div>
+            <p class="text-[11px] text-forest/60">主要部位與採收期</p>
+            <p id="regm-part" class="font-bold text-forest mt-0.5"></p>
+          </div>
+        </div>
+        <div>
+          <p class="font-bold text-forest mb-1">部落風土故事</p>
+          <p id="regm-story" class="text-forest/80 leading-relaxed"></p>
+        </div>
+        <div>
+          <p class="font-bold text-forest mb-1.5">香氣層次筆記</p>
+          <div id="regm-notes" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="pt-4 border-t border-forest/10 flex flex-col sm:flex-row gap-2.5">
+          <button id="regm-trace-btn" class="flex-1 border border-forest text-forest font-bold py-2.5 rounded-full hover:bg-forest hover:text-cream transition text-xs">
+            一鍵查詢此產區溯源 →
+          </button>
+          <button id="regm-shop-btn" class="flex-1 bg-gold text-forest-dark font-bold py-2.5 rounded-full hover:bg-gold-light transition text-xs">
+            查看推薦商品
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 購物車側邊抽屜 -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
@@ -696,18 +737,56 @@
   </div>
 
   <script>
+    let currentRegionKey = 'atayal';
+
     const regions = {
       atayal: {
         title: '[北境雲霧] 野生馬告原豆',
-        desc: '香氣分析：檸檬、香茅、薑香｜產地：烏來／泰雅部落'
+        desc: '香氣分析：檸檬、香茅、薑香｜產地：烏來／泰雅部落',
+        badge: '北境雲霧・泰雅部落',
+        altitude: '海拔 800～1,200 m・終年雲霧繚繞',
+        part: '野生馬告原豆｜每年 7～9 月採收',
+        story: '泰雅語稱「Maqaw」，意指充滿生機、能為山林帶來希望的香料。烏來高海拔雲霧林地孕育出顆粒飽滿的原豆，日曬後散發極具穿透力的檸檬與香茅清香，是原鄉料理的靈魂。',
+        batch: 'MQ2025-01',
+        productName: '特選台灣馬告原豆（整顆 45g）',
+        productPrice: 380,
+        notes: [
+          { label: '檸檬柑橘前調', val: 92, color: 'bg-gold' },
+          { label: '香茅薑香中調', val: 78, color: 'bg-forest' },
+          { label: '木質溫潤尾韻', val: 60, color: 'bg-forest-light' }
+        ]
       },
       taroko: {
         title: '[縱谷海風] 太魯閣馬告葉',
-        desc: '香氣分析：柑橘、香茅、木質微辛｜產地：花蓮／太魯閣'
+        desc: '香氣分析：柑橘、香茅、木質微辛｜產地：花蓮／太魯閣',
+        badge: '縱谷海風・太魯閣',
+        altitude: '海拔 400～800 m・山海交會溪谷',
+        part: '鮮採馬告嫩葉｜春季至初夏採摘',
+        story: '受太平洋海風與立霧溪谷水氣滋潤，太魯閣山區的馬告葉帶有清亮的柑橘與草本辛香，特別適合低溫乾燥後與天然海鹽調和，成就炙燒與烤肉的絕配「馬告葉香草鹽」。',
+        batch: 'MQ2025-02',
+        productName: '馬告葉香草鹽（65g）',
+        productPrice: 420,
+        notes: [
+          { label: '檸檬柑橘前調', val: 75, color: 'bg-gold' },
+          { label: '香茅薑香中調', val: 68, color: 'bg-forest' },
+          { label: '木質溫潤尾韻', val: 88, color: 'bg-forest-light' }
+        ]
       },
       bunun: {
         title: '[南島暖陽] 布農馬告根／莖',
-        desc: '香氣分析：檸檬、溫潤薑香、大地木質｜產地：南投・台東／布農部落'
+        desc: '香氣分析：檸檬、溫潤薑香、大地木質｜產地：南投・台東／布農部落',
+        badge: '南島暖陽・布農部落',
+        altitude: '海拔 600～1,000 m・日照充足坡地',
+        part: '馬告根莖與熟果｜秋季熟成',
+        story: '在布農族的中央山脈南麓，充足的陽光讓馬告累積了厚實而溫潤的薑香與大地木質調，氣息沉穩持久，非常適合用於精油蒸餾、研磨原豆與冬季慢燉湯品。',
+        batch: 'MQ2025-03',
+        productName: '研磨馬告原豆瓶（公仔蓋 40g）',
+        productPrice: 520,
+        notes: [
+          { label: '檸檬柑橘前調', val: 70, color: 'bg-gold' },
+          { label: '香茅薑香中調', val: 90, color: 'bg-forest' },
+          { label: '木質溫潤尾韻', val: 92, color: 'bg-forest-light' }
+        ]
       }
     };
 
@@ -762,8 +841,35 @@
     function selectRegion(key) {
       const r = regions[key];
       if (!r) return;
+      currentRegionKey = key;
       document.getElementById('region-title').textContent = r.title;
       document.getElementById('region-desc').textContent = r.desc;
+    }
+
+    function openRegionModal(key) {
+      const r = regions[key];
+      if (!r) return;
+      document.getElementById('regm-badge').textContent = r.badge;
+      document.getElementById('regm-title').textContent = r.title;
+      document.getElementById('regm-altitude').textContent = r.altitude;
+      document.getElementById('regm-part').textContent = r.part;
+      document.getElementById('regm-story').textContent = r.story;
+      document.getElementById('regm-notes').innerHTML = r.notes.map(n => `
+        <div>
+          <div class="flex justify-between mb-0.5"><span class="text-forest/75">${n.label}</span><span class="font-bold text-forest">${n.val}%</span></div>
+          <div class="w-full h-2 bg-cream-dark rounded-full overflow-hidden"><div class="h-full ${n.color} rounded-full" style="width:${n.val}%"></div></div>
+        </div>
+      `).join('');
+      document.getElementById('regm-trace-btn').onclick = () => {
+        closeModal('region-modal');
+        document.getElementById('sustainability').scrollIntoView({ behavior: 'smooth' });
+        quickBatch(r.batch);
+      };
+      document.getElementById('regm-shop-btn').onclick = () => {
+        closeModal('region-modal');
+        document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+      };
+      openModal('region-modal');
     }
 
     let currentScale = 1;
